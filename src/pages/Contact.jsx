@@ -292,6 +292,7 @@ ${formData.message}`;
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-white group-hover:text-[#089981] transition-colors">Direct WhatsApp Chat</h3>
+                  <p className="text-sm font-semibold text-[#089981] mt-0.5">+91 96869 28568</p>
                   <p className="text-xs text-[#787b86] mt-1 leading-relaxed">Average response time: &lt; 30 mins during trading hours.</p>
                 </div>
               </a>
