@@ -1,0 +1,5 @@
+# wrangler.toml - Cloudflare Pages Configuration
+name = "algomarketplace-website"
+
+# Confirms the static asset directory points to Vite's build output folder
+pages_build_output_dir = "dist"
