@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-dark: #0b0e14;
+    --bg-card: #131722;
+    --bg-card-hover: #1e222d;
+    --border-color: #2a2e39;
+    --text-primary: #d1d4dc;
+    --text-muted: #787b86;
+    --accent-blue: #2962ff;
+    --accent-green: #089981;
+    --accent-red: #f23645;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0e14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2e39;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #363a45;
+}
+
+/* Custom Utilities for TradingView Aesthetic */
+.tradingview-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(42, 46, 57, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(42, 46, 57, 0.2) 1px, transparent 1px);
+}
+
+.glow-blue {
+  text-shadow: 0 0 10px rgba(41, 98, 255, 0.5), 0 0 20px rgba(41, 98, 255, 0.2);
+}
+
+.glow-green {
+  text-shadow: 0 0 10px rgba(8, 153, 129, 0.5), 0 0 20px rgba(8, 153, 129, 0.2);
+}
+
+.glow-red {
+  text-shadow: 0 0 10px rgba(242, 54, 69, 0.5), 0 0 20px rgba(242, 54, 69, 0.2);
+}
+
+.glass-card {
+  background: rgba(19, 23, 34, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(42, 46, 57, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-card:hover {
+  border-color: rgba(41, 98, 255, 0.4);
+  background: rgba(30, 34, 45, 0.85);
+}
+
+/* Custom Candlestick Blink Animation */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+.cursor-blink {
+  animation: cursor-blink 1s infinite;
+}
+
+/* Text Selection */
+::selection {
+  background-color: var(--accent-blue);
+  color: #ffffff;
+}
+
+/* Marquee Scrolling Ticker Tape */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.ticker-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Pulse animation for CTA & Live Indicators */
+@keyframes radial-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(8, 153, 129, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(8, 153, 129, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(8, 153, 129, 0);
+  }
+}
+
+.live-pulse {
+  animation: radial-pulse 2s infinite;
+}
+
+@keyframes blue-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(41, 98, 255, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(41, 98, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(41, 98, 255, 0);
+  }
+}
+
+.cta-pulse {
+  animation: blue-pulse 2.5s infinite;
+}
