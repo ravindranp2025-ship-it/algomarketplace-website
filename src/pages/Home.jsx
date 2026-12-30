@@ -112,19 +112,26 @@ const Home = () => {
             </p>
 
             {/* Action buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center space-y-4 sm:space-y-0 sm:space-x-4 pt-2">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2">
               <Link
                 to="/contact"
                 id="hero-primary-cta"
-                className="px-8 py-3.5 rounded-xl bg-[#2962ff] hover:bg-[#1e4bd8] text-white font-bold transition-all duration-300 shadow-[0_0_20px_rgba(41,98,255,0.4)] text-center flex items-center justify-center space-x-2 cta-pulse"
+                className="px-7 py-3.5 rounded-xl bg-[#2962ff] hover:bg-[#1e4bd8] text-white font-bold transition-all duration-300 shadow-[0_0_20px_rgba(41,98,255,0.4)] text-center flex items-center justify-center space-x-2 cta-pulse"
               >
                 <span>Request Free Consultation</span>
                 <ArrowRight className="h-4.5 w-4.5" />
               </Link>
               <Link
+                to="/pricing"
+                id="hero-pricing-cta"
+                className="px-7 py-3.5 rounded-xl bg-[#089981] hover:bg-[#067a67] text-white font-bold transition-all duration-300 shadow-[0_0_16px_rgba(8,153,129,0.25)] text-center flex items-center justify-center"
+              >
+                View Pricing
+              </Link>
+              <Link
                 to="/portfolio"
                 id="hero-secondary-cta"
-                className="px-8 py-3.5 rounded-xl bg-[#131722] hover:bg-[#1e222d] text-white font-bold transition-all border border-[#2a2e39] text-center"
+                className="px-7 py-3.5 rounded-xl bg-[#131722] hover:bg-[#1e222d] text-white font-bold transition-all border border-[#2a2e39] text-center"
               >
                 View Built Algos
               </Link>
