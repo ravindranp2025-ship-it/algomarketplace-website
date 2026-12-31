@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>ATLAS Strategy Model Lab</title>
+<style>
+:root{
+  --bg:#070a12;--panel:#0d1422;--panel2:#101a2c;--stroke:#24344b;--text:#edf6ff;--muted:#879ab4;
+  --cyan:#52ddff;--green:#43e6ad;--red:#ff6f84;--amber:#f7ca68;--violet:#9b86ff;--blue:#6aa8ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(circle at 50% -15%,#19324c 0,transparent 48%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+body{min-height:100vh;font-size:12px}.app{max-width:1900px;margin:auto;padding:14px 18px 24px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:40px;height:40px;border:1px solid #54dfff77;border-radius:10px;display:grid;place-items:center;transform:rotate(45deg);box-shadow:0 0 22px #52ddff22;background:#102337}.logo b{transform:rotate(-45deg);font-size:20px;color:var(--cyan)}.brand h1{font-size:20px;margin:0;letter-spacing:2px}.brand h1 span{color:var(--cyan)}.brand small{display:block;color:var(--muted);letter-spacing:1.7px;margin-top:3px}.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.chip,.btn{border:1px solid var(--stroke);background:#101927;color:#dceaff;border-radius:9px;padding:9px 12px}.chip b{color:#fff}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);margin-right:7px}.btn{cursor:pointer;font-weight:800}.btn:hover{filter:brightness(1.14)}.btn.primary{background:#164f63;border-color:#2e91ad;color:#e8fbff}.btn.green{background:#144d3d;border-color:#2d936f;color:#dcfff2}.btn.red{background:#572631;border-color:#9d4859;color:#ffe8ec}.btn:disabled{opacity:.45;cursor:not-allowed}
+.notice{display:flex;justify-content:space-between;gap:12px;align-items:center;background:linear-gradient(90deg,#0d1b2b,#14182a 60%,#20152c);border:1px solid #2a3c55;border-radius:12px;padding:10px 14px;margin-bottom:12px}.notice strong{color:var(--cyan);letter-spacing:1px}.notice span{color:#a9b8cc}.badge{display:inline-flex;align-items:center;border:1px solid #34455f;border-radius:7px;padding:5px 8px;color:#adc1d9;font-size:10px;font-weight:800;letter-spacing:.5px}.badge.good{color:var(--green);border-color:#2b765e;background:#10342c}.badge.warn{color:var(--amber);border-color:#75633b;background:#2b2416}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:12px}.card,.panel{background:linear-gradient(145deg,#101928f3,#0a111df8);border:1px solid var(--stroke);border-radius:13px;box-shadow:0 14px 48px #0005}.card{padding:14px 16px;min-height:90px}.label{font-size:9px;letter-spacing:1.8px;color:#94a9c3;text-transform:uppercase;font-weight:800}.big{font-size:25px;font-weight:800;margin-top:8px;font-variant-numeric:tabular-nums}.sub{color:var(--muted);font-size:10px;margin-top:5px}.green{color:var(--green)}.red{color:var(--red)}.cyan{color:var(--cyan)}.amber{color:var(--amber)}
+.grid{display:grid;grid-template-columns:minmax(330px,.92fr) minmax(520px,1.45fr) minmax(360px,1fr);gap:12px;align-items:start}.col{display:flex;flex-direction:column;gap:12px}.head{padding:13px 14px;border-bottom:1px solid #223149;display:flex;justify-content:space-between;align-items:center;gap:10px}.head h2{font-size:15px;margin:4px 0 0}.body{padding:13px 14px}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.field{border:1px solid #293a52;border-radius:9px;background:#0b1422;padding:8px 10px}.field label{display:block;color:#91a5bf;font-size:9px;margin-bottom:5px;letter-spacing:.5px}.field select,.field input{width:100%;border:1px solid #334965;border-radius:7px;background:#152238;color:#f3f8ff;padding:8px 9px;outline:none}.toggle-row{display:flex;justify-content:space-between;align-items:center;border:1px solid #2a3a50;background:#0b1422;border-radius:9px;padding:10px 11px;margin-top:8px}.switch{position:relative;width:40px;height:22px}.switch input{opacity:0}.slider{position:absolute;inset:0;background:#273649;border-radius:22px;cursor:pointer}.slider:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;border-radius:50%;background:#a9b7c8;transition:.2s}.switch input:checked+.slider{background:#17694f}.switch input:checked+.slider:before{transform:translateX(18px);background:#dffff2}.rule{border:1px solid #29394f;border-radius:10px;padding:10px 11px;background:#0a131f;margin-top:8px}.rule-top{display:flex;justify-content:space-between;gap:8px}.rule b{font-size:11px}.rule p{margin:7px 0 0;color:#93a6bf;line-height:1.45;font-size:10px}.mini-list{display:grid;gap:7px;margin-top:9px}.mini{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #202d40;padding-bottom:7px}.mini:last-child{border:0;padding-bottom:0}.status{font-size:9px;font-weight:800;border-radius:6px;padding:4px 7px;border:1px solid #3a4a60}.status.pass{color:var(--green);border-color:#2b7e63;background:#10382e}.status.wait{color:var(--amber);border-color:#79683c;background:#332a16}.status.off{color:#8294ac}.model-pill{display:inline-flex;gap:7px;flex-wrap:wrap}.pill{border:1px solid #32445c;background:#0e1828;color:#93a7c1;padding:7px 9px;border-radius:999px;font-size:10px}.pill.active{color:#031017;background:var(--cyan);border-color:var(--cyan);font-weight:900}
+.chart-wrap{padding:12px 14px 14px}.chart-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.chart-top strong{font-size:14px}.canvas{width:100%;height:310px;border:1px solid #26384e;border-radius:10px;background:#08111d;display:block}.legend{display:flex;gap:12px;flex-wrap:wrap;color:#8ea1b8;font-size:9px;margin-top:8px}.legend i{display:inline-block;width:13px;height:7px;border-radius:3px;margin-right:4px}.metrics-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.metric{border:1px solid #293a51;background:#0b1422;border-radius:9px;padding:10px}.metric strong{display:block;font-size:16px;margin-top:5px}.metric span{color:#8ca0b9;font-size:9px}
+.tf-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.tf{padding:10px;border:1px solid #2a3a52;border-radius:9px;background:#0b1422;text-align:center}.tf strong{display:block;font-size:15px}.tf small{color:#8498b0}.tf.active{border-color:#4389a4;box-shadow:inset 0 0 20px #52ddff0e}.tf.active strong{color:var(--cyan)}
+.exit-map{display:grid;gap:7px}.exit-item{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #202e40}.exit-item:last-child{border:0}.prio{height:24px;width:24px;border-radius:6px;display:grid;place-items:center;background:#15243a;color:#bcd0e8;font-weight:800}.exit-item b{font-size:10px}.exit-item small{display:block;color:#7f92aa;margin-top:3px}.table-wrap{overflow:auto;max-height:300px}.table{width:100%;border-collapse:collapse;font-size:10px}.table th{position:sticky;top:0;background:#111b2b;color:#94a8c1;text-align:left;padding:9px 8px;border-bottom:1px solid #2a3a50}.table td{padding:9px 8px;border-bottom:1px solid #202c3d;white-space:nowrap}.table tr.selected td{background:#10283a}.table tr:hover td{background:#0e1b2a}.rank{font-weight:900;color:var(--cyan)}
+.footer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.note{font-size:9px;color:#7f91a8;line-height:1.5;margin-top:9px}.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.compare>div{border:1px solid #2a3a52;background:#0b1422;border-radius:9px;padding:10px}.compare b{font-size:12px}.compare small{display:block;color:#8598b0;margin-top:5px}
+@media(max-width:1450px){.kpis{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:330px minmax(480px,1.3fr) 340px}.canvas{height:280px}}
+@media(max-width:1150px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+<style>
+.demo-notice{position:sticky;top:0;z-index:100;background:#171e2c;color:#edf2fc;border-bottom:1px solid #48536a;padding:9px 14px;text-align:center;font:13px/1.45 system-ui}
+.demo-notice strong{color:#ffcf72;display:block;letter-spacing:1px}
+.sidebar,.drawer,.topbar{top:var(--notice-height)}
+html{scroll-padding-top:calc(var(--notice-height) + 70px)}
+@media(max-width:600px){.demo-notice{font-size:12px;padding:7px 10px}}
+</style><style>
+.nav,.masthead,aside{top:var(--notice-height)!important}
+dialog{color:#eef4ff;background:#162135;border:1px solid #536783;border-radius:12px;max-width:90vw}
+@media(max-width:800px){.panel,.col,.card,.grid>*{min-width:0} .panel,.card,.tablewrap{overflow:auto} .top,.row,.actions,.ph,.controls,.toolbar,header,nav{flex-wrap:wrap} body{overflow-wrap:anywhere} }
+</style></head>
+<body><div class="demo-notice"><strong>DEMO — SIMULATED DATA</strong>This software demonstration uses simulated market and trading data for illustrative purposes only. It does not represent actual trading activity, verified investment performance or live broker execution.</div>
+<script>
+new ResizeObserver(([entry]) => {
+  document.documentElement.style.setProperty('--notice-height', entry.target.offsetHeight + 'px');
+}).observe(document.querySelector('.demo-notice'));
+</script>
+<div class="app">
+<header class="top">
+<div class="brand"><div class="logo"><b>A</b></div><div><h1>ATLAS <span>MODEL LAB</span></h1><small>OPTIONS STRATEGY BACKTEST COMMAND CENTER</small></div></div>
+<div class="top-right"><div class="chip"><span class="dot"></span><b>DEMO ENGINE READY</b></div><div class="chip">MODE <b>BACKTEST</b></div><button class="btn" id="resetBtn">RESET</button><button class="btn red" id="killBtn">STOP TEST</button></div>
+</header>
+<div class="notice"><div><strong>◆ MODEL EXPERIMENT MODE</strong> <span>Explore sample datasets and compare visualizations.</span></div><span class="badge warn">SYNTHETIC SAMPLE RESULTS</span></div>
+<section class="kpis">
+<div class="card"><div class="label">Workspace</div><div class="big">Lab 01</div><div class="sub">Demo workspace</div></div>
+<div class="card"><div class="label">Dataset</div><div class="big">Synthetic</div><div class="sub">Demo workspace</div></div>
+<div class="card"><div class="label">Samples</div><div class="big">130</div><div class="sub">Demo workspace</div></div>
+<div class="card"><div class="label">Views</div><div class="big">2</div><div class="sub">Demo workspace</div></div>
+<div class="card"><div class="label">Profiles</div><div class="big">3</div><div class="sub">Demo workspace</div></div>
+<div class="card"><div class="label">Source</div><div class="big">Local</div><div class="sub">Demo workspace</div></div>
+</section>
+<section class="grid">
+<div class="col">
+<div class="panel"><div class="head"><h2>Dataset</h2></div><div class="body" style="display:grid;gap:9px"><select id="pick0"><option>NIFTY</option><option>BANK NIFTY</option><option>SENSEX</option></select></div></div>
+<div class="panel"><div class="head"><h2>Workspace</h2></div><div class="body" style="display:grid;gap:9px"><div class="rule"><b>Chart preview</b><span class="badge good" style="float:right">Sample 1</span><div style="margin-top:10px;background:#52ddff;height:4px;width:45%"></div></div><div class="rule"><b>Comparison</b><span class="badge good" style="float:right">Sample 2</span><div style="margin-top:10px;background:#52ddff;height:4px;width:65%"></div></div><div class="rule"><b>Export</b><span class="badge good" style="float:right">Sample 3</span><div style="margin-top:10px;background:#52ddff;height:4px;width:85%"></div></div></div></div>
+<div class="panel"><div class="head"><h2>Sample volume</h2></div><div class="body" style="display:grid;gap:9px"><div class="rule"><b>CE</b><span class="badge good" style="float:right">Sample 1</span><div style="margin-top:10px;background:#52ddff;height:4px;width:45%"></div></div><div class="rule"><b>PE</b><span class="badge good" style="float:right">Sample 2</span><div style="margin-top:10px;background:#52ddff;height:4px;width:65%"></div></div><div class="rule"><b>Futures</b><span class="badge good" style="float:right">Sample 3</span><div style="margin-top:10px;background:#52ddff;height:4px;width:85%"></div></div></div></div>
+</div>
+<div class="col">
+<div class="panel">
+<div class="head"><div><div class="label">MODEL PREVIEW</div><h2>Sample series</h2></div><div class="model-pill"><span class="pill active" id="eqTab">SERIES A</span><span class="pill" id="ddTab">SERIES B</span></div></div>
+<div class="chart-wrap"><div class="chart-top"><strong id="chartTitle">Synthetic data</strong><span class="badge good" id="chartBadge">RUN COMPLETE</span></div><canvas class="canvas" id="equityChart"></canvas><div class="legend"><span><i style="background:#52ddff"></i>Series A</span><span><i style="background:#ff6f84"></i>Series B</span><span><i style="background:#43e6ad"></i>New high</span></div>
+
+</div>
+</div>
+<div class="panel"><div class="head"><h2>Model comparison</h2></div><div class="body" style="display:grid;gap:9px"><div class="rule"><b>Atlas A</b><span class="badge good" style="float:right">Sample 1</span><div style="margin-top:10px;background:#52ddff;height:4px;width:45%"></div></div><div class="rule"><b>Atlas B</b><span class="badge good" style="float:right">Sample 2</span><div style="margin-top:10px;background:#52ddff;height:4px;width:65%"></div></div><div class="rule"><b>Atlas C</b><span class="badge good" style="float:right">Sample 3</span><div style="margin-top:10px;background:#52ddff;height:4px;width:85%"></div></div></div></div>
+</div>
+<div class="col">
+<div class="panel"><div class="head"><h2>Display profile</h2></div><div class="body" style="display:grid;gap:9px"><select id="pick5"><option>Standard</option><option>Compact</option><option>Detailed</option></select></div></div>
+<div class="panel"><div class="head"><h2>Preview stages</h2></div><div class="body" style="display:grid;gap:9px"><div class="rule"><b>Load sample</b><span class="badge good" style="float:right">Sample 1</span><div style="margin-top:10px;background:#52ddff;height:4px;width:45%"></div></div><div class="rule"><b>Plot data</b><span class="badge good" style="float:right">Sample 2</span><div style="margin-top:10px;background:#52ddff;height:4px;width:65%"></div></div><div class="rule"><b>Review</b><span class="badge good" style="float:right">Sample 3</span><div style="margin-top:10px;background:#52ddff;height:4px;width:85%"></div></div></div></div>
+<div class="panel"><div class="head"><h2>Lab controls</h2></div><div class="body" style="display:grid;gap:9px"><button class="btn primary" id="action0">Run preview</button><button class="btn primary" id="action1">Save profile</button><button class="btn primary" id="action2">Export CSV</button></div></div>
+</div>
+</section>
+</div>
+
+<script>const $=id=>document.getElementById(id),rupee=Math.round;
+let chartMode='equity',series,phase=0,saved;
+function drawChart(){const c=$('equityChart'),ctx=c.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),r=c.getBoundingClientRect();c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);let w=r.width,h=r.height,p={l:16,r:56,t:16,b:22};ctx.fillStyle='#08111d';ctx.fillRect(0,0,w,h);let data=chartMode==='equity'?series.eq:series.dd;let min=Math.min(...data),max=Math.max(...data);if(max===min)max=min+1;let x=i=>p.l+i/(data.length-1)*(w-p.l-p.r),y=v=>p.t+(max-v)/(max-min)*(h-p.t-p.b);ctx.strokeStyle='#203149';ctx.fillStyle='#6f829b';ctx.font='10px Segoe UI';for(let i=0;i<5;i++){let yy=p.t+i/4*(h-p.t-p.b);ctx.beginPath();ctx.moveTo(p.l,yy);ctx.lineTo(w-p.r,yy);ctx.stroke();let val=max-i*(max-min)/4;ctx.fillText(chartMode==='equity'?rupee(val):Math.round(val).toLocaleString('en-IN'),w-p.r+6,yy+3)}ctx.beginPath();data.forEach((v,i)=>i?ctx.lineTo(x(i),y(v)):ctx.moveTo(x(i),y(v)));ctx.strokeStyle=chartMode==='equity'?'#52ddff':'#ff6f84';ctx.lineWidth=2;ctx.shadowColor=ctx.strokeStyle;ctx.shadowBlur=8;ctx.stroke();ctx.shadowBlur=0;if(chartMode==='equity'){let peak=-Infinity;data.forEach((v,i)=>{if(v>peak){peak=v;ctx.fillStyle='#43e6ad';ctx.fillRect(x(i)-1,y(v)-1,2,2)}})}}
+
+function run(){phase++;series={eq:Array.from({length:130},(_,i)=>150+25*Math.sin(i/12+phase)+Math.random()*12),dd:Array.from({length:130},()=>Math.random()*45)};$('chartTitle').textContent=$('pick0').value+' · '+$('pick5').value;$('chartBadge').textContent='PREVIEW READY';drawChart()}
+$('eqTab').onclick=$('ddTab').onclick=e=>{chartMode=e.target.id==='eqTab'?'equity':'dd';for(const id of ['eqTab','ddTab'])$(id).classList.toggle('active',id===e.target.id);drawChart()};
+$('action0').onclick=$('pick0').onchange=$('pick5').onchange=run;
+$('action1').onclick=()=>{saved=[$('pick0').value,$('pick5').value];$('chartBadge').textContent='PROFILE SAVED'};
+$('action2').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Sample A,Sample B\n'+series.eq.map((v,i)=>v+','+series.dd[i]).join('\n')]));a.download='sample.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('killBtn').onclick=()=>{$('chartBadge').textContent='STOPPED';$('equityChart').width=0};
+$('resetBtn').onclick=()=>{[$('pick0').value,$('pick5').value]=saved||['NIFTY','Standard'];run()};window.onresize=drawChart;run();
+</script></body>
+</html>

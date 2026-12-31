@@ -1,189 +1,110 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  TrendingUp, 
-  Cpu, 
-  BarChart3, 
-  CheckCircle, 
-  Layers, 
-  ArrowUpRight,
-  ShieldCheck,
-  Calendar,
-  Zap
-} from 'lucide-react';
+import { ArrowUpRight, MessageCircle, ShieldCheck } from 'lucide-react';
 
-const Portfolio = () => {
-  const projects = [
-    {
-      title: "Multi-Leg Option Selling Scalper",
-      category: "Python + OpenAlgo Integration",
-      description: "Automated options strategy that executes weekly and monthly Nifty/BankNifty short straddles and strangles based on real-time VIX levels. Features automatic hedge buying for margin benefits and trailing stop losses.",
-      points: [
-        "Vectorized execution engine written in Python (FastAPI)",
-        "OpenAlgo interface running on secure AWS Lightsail VPS",
-        "Configured multi-broker routing for corporate accounts",
-        "Custom Telegram Bot interface for real-time order notifications"
-      ],
-      chartPath: "M 0,100 C 50,90 100,70 150,75 S 200,45 250,30 S 300,40 350,15 S 400,-10 450,-20",
-      accent: "#089981"
-    },
-    {
-      title: "High-Frequency Arbitrage Engine",
-      category: "C++ / Python API Core",
-      description: "Low-latency triangular and cross-broker arbitrage engine executing across crypto spot/futures and commodity derivative interfaces. Analyzes tick-level order book anomalies to execute orders in under 8 milliseconds.",
-      points: [
-        "Core order-book math written in C++ for maximum throughput",
-        "Python API wrappers for quick strategy parameter configurations",
-        "Low-latency websocket connections to Binance and OKX endpoints",
-        "Dynamic risk auto-cut switch activated on threshold deviations"
-      ],
-      chartPath: "M 0,100 C 50,85 100,65 150,50 S 200,35 250,25 S 300,10 350,-5 S 400,-25 450,-45",
-      accent: "#2962ff"
-    },
-    {
-      title: "Trend-Following Breakout Bot",
-      category: "Pine Script v5 + Webhook Bridge",
-      description: "TradingView-native swing trading system utilizing dynamic exponential moving averages and ATR indicators to enter trades on high-volume breakout patterns. Executes trades seamlessly on local broker terminals.",
-      points: [
-        "Pine Script v5 code optimized for TradingView Strategy Tester",
-        "Visual chart buy/sell tag plots and custom panel table dashboards",
-        "Secure webhook API endpoints to parse JSON payloads",
-        "Compatible with equity, options, futures, and forex instruments"
-      ],
-      chartPath: "M 0,100 C 50,95 100,70 150,85 S 200,50 250,55 S 300,20 350,28 S 400,0 450,-15",
-      accent: "#089981"
-    },
-    {
-      title: "Gold & Forex Grid Trading EA",
-      category: "MQL5 Expert Advisor",
-      description: "Automated grid trading advisor built for MetaTrader 5, specifically tuned to capture gold (XAUUSD) intra-day volatility. Incorporates smart grid positioning filters to avoid execution during HFT news sweeps.",
-      points: [
-        "MQL5 source file with clean object-oriented architecture",
-        "Configured news-filter API integration to suspend trading during CPI/FOMC",
-        "Rigid equity-drawdown target alerts and automatic cut-offs",
-        "Tested on 100% real tick-data history with simulated slippage"
-      ],
-      chartPath: "M 0,100 C 50,92 100,88 150,75 S 200,60 250,68 S 300,45 350,50 S 400,10 450,0",
-      accent: "#2962ff"
-    }
-  ];
+const projects = [
+  {
+    title: 'IndexFlow Pro',
+    category: 'Options scanner',
+    file: 'index_options_orderflow_dashboard.html',
+    image: 'indexflow',
+    description: 'Explore NIFTY and SENSEX options in an interactive scanner. Filter contracts, switch chart views and export sample data.',
+  },
+  {
+    title: 'MTF Auction V3',
+    category: 'Market visualization',
+    file: 'MTF_Auction_V3_Approved_Levels_Design.html',
+    image: 'mtf-auction',
+    description: 'Compare NIFTY 50 and BANK NIFTY in a read-only dashboard. Each chart shows a sample spot price against marked market levels.',
+  },
+  {
+    title: 'ATLAS R9 Options Desk',
+    category: 'Options dashboard',
+    file: 'ATLAS_R9.html',
+    image: 'ATLAS_R9',
+    description: 'Compare three index panels, switch volume views and step through simulated ticket activity.',
+  },
+  {
+    title: 'VBT Garuda',
+    category: 'Trading workspace',
+    file: 'VBT_Garuda_Dashboard_V4.html',
+    image: 'VBT_Garuda_Dashboard_V4',
+    description: 'Explore paired option charts, switch themes and search or export fictional order records.',
+  },
+  {
+    title: 'Order Flow Trading Terminal',
+    category: 'Market replay',
+    file: 'Order_Flow_Algo_Trading_Terminal_Advanced.html',
+    image: 'Order_Flow_Algo_Trading_Terminal_Advanced',
+    description: 'Replay synthetic candles, inspect price levels and switch between footprint and candlestick views.',
+  },
+  {
+    title: 'Scalper10 Market Simulator',
+    category: 'Tick replay',
+    file: 'Scalper10_Simulation_V2.html',
+    image: 'Scalper10_Simulation_V2',
+    description: 'Follow two animated premium charts and review scripted events at your own pace.',
+  },
+  {
+    title: 'Top FNO Trading Dashboard',
+    category: 'Stock scanner',
+    file: 'top_fno_trading_dashboard_v3.html',
+    image: 'top_fno_trading_dashboard_v3',
+    description: 'Scan sample movers, build a watchlist and open local chart previews for individual stocks and options.',
+  },
+  {
+    title: 'ATLAS Strategy Model Lab',
+    category: 'Data visualization',
+    file: 'ATLAS_Strategy_Model_Lab.html',
+    image: 'ATLAS_Strategy_Model_Lab',
+    description: 'Switch between sample datasets, compare chart views and download the displayed series as a CSV file.',
+  },
+];
+
+function ProjectCard({ project }) {
+  const { title, category, file, image, description } = project;
+  const message = `Hello, I viewed your ${title} software demonstration. I am interested in developing similar customized software. Please share the details.`;
 
   return (
-    <div id="portfolio-page-container" className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-      {/* Page Header */}
-      <div className="text-center space-y-4 max-w-3xl mx-auto">
-        <h1 className="text-xs font-mono font-bold tracking-wider text-[#2962ff] uppercase">Portfolio</h1>
-        <p className="text-4xl font-extrabold text-white sm:text-5xl">Engineered Solutions</p>
-        <div className="h-1 w-20 bg-[#2962ff] mx-auto rounded-full"></div>
-        <p className="text-[#787b86] text-base leading-relaxed">
-          Explore a selection of quantitative trading bots, webhooks execution bridges, and customized trading infrastructure projects we have delivered. All systems represent simulated backtests and real-world software logic.
-        </p>
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-[#2a2e39] bg-[#131722]">
+      <img src={`/demos/${image}.png`} alt={`${title} dashboard preview`} width="1440" height="900" className="w-full border-b border-[#2a2e39]" />
+      <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
+        <div>
+          <p className="text-xs font-mono uppercase tracking-widest text-blue-400">{category}</p>
+          <h2 className="mt-1 text-2xl font-bold text-white">{title}</h2>
+        </div>
+        <p className="flex-1 text-sm leading-relaxed text-[#d1d4dc]">{description}</p>
+        <div className="rounded-lg bg-[#0b0e14] p-4 text-xs leading-relaxed text-[#d1d4dc]">
+          <strong className="mb-1 block tracking-wide text-amber-300">DEMO — SIMULATED DATA</strong>
+          This software demonstration uses simulated market and trading data for illustrative purposes only. It does not represent actual trading activity, verified investment performance or live broker execution.
+        </div>
+        <div className="flex flex-wrap gap-3 text-sm font-semibold">
+          <a href={`/demos/${file}`} target="_blank" rel="noopener noreferrer"
+            className="flex flex-auto items-center justify-center gap-2 rounded-lg bg-[#2962ff] px-3 py-3 text-white hover:bg-[#1e4bd8]">
+            Open Demo Terminal <ArrowUpRight size={17} />
+          </a>
+          <a href={`https://wa.me/919686928568?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer"
+            className="flex flex-auto items-center justify-center gap-2 rounded-lg border border-[#394456] px-3 py-3 text-white hover:bg-[#202937]">
+            <MessageCircle size={17} className="text-emerald-400" /> Request Similar Software
+          </a>
+        </div>
       </div>
+    </article>
+  );
+}
 
-      {/* Projects Grid */}
-      <div className="space-y-12">
-        {projects.map((proj, index) => (
-          <div 
-            key={index} 
-            className="glass-card p-6 md:p-8 rounded-2xl border border-[#2a2e39] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
-          >
-            {/* Project Specifications */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="space-y-2">
-                <span className="text-xs font-mono font-bold text-[#2962ff] uppercase tracking-wider bg-[#2962ff]/10 border border-[#2962ff]/20 px-2.5 py-1 rounded">
-                  {proj.category}
-                </span>
-                <h2 className="text-2xl font-black text-white pt-2">{proj.title}</h2>
-              </div>
-
-              <p className="text-sm text-[#787b86] leading-relaxed">
-                {proj.description}
-              </p>
-
-              {/* Key Capabilities */}
-              <div className="space-y-2.5">
-                <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-white">System Highlights:</h3>
-                <ul className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-[#d1d4dc]">
-                  {proj.points.map((pt, pIdx) => (
-                    <li key={pIdx} className="flex items-start space-x-2">
-                      <CheckCircle className="h-4.5 w-4.5 text-[#089981] shrink-0 mt-0.5" />
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-
-            {/* Equity Curve SVG Mini Chart Graph */}
-            <div className="lg:col-span-5 w-full bg-[#0b0e14] border border-[#2a2e39] rounded-2xl p-6 relative tradingview-grid h-[280px] flex flex-col justify-between">
-              {/* Chart top indicators */}
-              <div className="flex items-center justify-between text-xs font-mono text-[#787b86]">
-                <div className="flex items-center space-x-2">
-                  <BarChart3 className="h-4 w-4 text-[#2962ff]" />
-                  <span className="text-white font-bold">EQUITY_CURVE</span>
-                </div>
-                <span>100% Complete Backtest</span>
-              </div>
-
-              {/* Equity Line graph SVG */}
-              <div className="h-[160px] relative mt-4">
-                <svg className="w-full h-full overflow-visible" viewBox="0 0 450 120">
-                  {/* Grid baseline */}
-                  <line x1="0" y1="100" x2="450" y2="100" stroke="#2a2e39" strokeWidth="1" strokeDasharray="4 4" />
-                  
-                  {/* Glowing filter */}
-                  <defs>
-                    <filter id={`glow-${index}`} x="-20%" y="-20%" width="140%" height="140%">
-                      <feGaussianBlur stdDeviation="5" result="blur" />
-                      <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                    </filter>
-                  </defs>
-
-                  {/* Equity Line */}
-                  <path
-                    d={proj.chartPath}
-                    fill="none"
-                    stroke={proj.accent}
-                    strokeWidth="3"
-                    filter={`url(#glow-${index})`}
-                    className="opacity-90"
-                  />
-                  
-                  {/* Gradient Area under equity curve */}
-                  <path
-                    d={`${proj.chartPath} L 450,110 L 0,110 Z`}
-                    fill={`url(#grad-${index})`}
-                    className="opacity-15"
-                  />
-                  
-                  {/* Gradients */}
-                  <defs>
-                    <linearGradient id={`grad-${index}`} x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor={proj.accent} />
-                      <stop offset="100%" stopColor="transparent" />
-                    </linearGradient>
-                  </defs>
-
-                  {/* Profit Callout circle at end */}
-                  <circle cx="450" cy="2" r="5" fill={proj.accent} className="animate-ping" />
-                  <circle cx="450" cy="2" r="3.5" fill={proj.accent} />
-                </svg>
-              </div>
-
-              {/* Chart footer details */}
-              <div className="flex items-center justify-between text-xs font-mono text-[#787b86] pt-2 border-t border-[#2a2e39]/50">
-                <div className="flex items-center">
-                  <Calendar className="h-3.5 w-3.5 mr-1" />
-                  <span>2021 - 2026 Run</span>
-                </div>
-                <div className="flex items-center text-white font-semibold">
-                  <Zap className="h-3.5 w-3.5 text-[#089981] mr-0.5" />
-                  <span>Simulated Live Stable</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        ))}
+const Portfolio = () => {
+  return (
+    <div id="portfolio-page-container" className="mx-auto max-w-7xl space-y-10 px-4 py-10 sm:px-6 lg:px-8">
+      <header className="mx-auto max-w-4xl space-y-4 text-center">
+        <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          Our Software Development Portfolio
+        </h1>
+        <p className="mx-auto max-w-2xl leading-relaxed text-slate-400">
+          Explore our custom-developed algo trading systems, advanced trading terminals, market scanners and automation dashboards.
+        </p>
+      </header>
+      <div className="grid gap-6 lg:grid-cols-2">
+        {projects.map(project => <ProjectCard key={project.file} project={project} />)}
       </div>
 
       {/* NDA notice callout */}

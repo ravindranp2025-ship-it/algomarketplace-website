@@ -32,7 +32,7 @@ const Navbar = () => {
           </div>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden md:flex items-center space-x-5 lg:space-x-8">
+          <div className="hidden lg:flex items-center space-x-5 lg:space-x-8">
             {navLinks.map((link) => (
               <NavLink
                 key={link.name}
@@ -62,8 +62,12 @@ const Navbar = () => {
             ))}
           </div>
 
+          <Link to="/portfolio" className="hidden lg:flex rounded-lg bg-[#2962ff] hover:bg-[#1e4bd8] px-4 py-2 text-sm font-semibold text-white transition-colors">
+            Explore Algo Demos
+          </Link>
+
           {/* Mobile Menu Toggle */}
-          <div className="flex md:hidden">
+          <div className="flex lg:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
               id="mobile-menu-toggle"
@@ -88,7 +92,7 @@ const Navbar = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="md:hidden bg-[#0b0e14] border-b border-[#2a2e39] overflow-hidden"
+            className="lg:hidden bg-[#0b0e14] border-b border-[#2a2e39] overflow-hidden"
           >
             <div className="px-2 pt-2 pb-4 space-y-1 sm:px-3">
               {navLinks.map((link) => (
@@ -108,6 +112,9 @@ const Navbar = () => {
                   {link.name}
                 </NavLink>
               ))}
+              <Link to="/portfolio" onClick={() => setIsOpen(false)} className="block text-center rounded-lg bg-[#2962ff] px-4 py-3 font-semibold text-white">
+                Explore Algo Demos
+              </Link>
             </div>
           </motion.div>
         )}
