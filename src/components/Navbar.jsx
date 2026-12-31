@@ -62,23 +62,6 @@ const Navbar = () => {
             ))}
           </div>
 
-          {/* Desktop CTA Button */}
-          <div className="hidden md:flex items-center">
-            <a
-              href="https://live.algomarketplace.in/"
-              target="_blank"
-              rel="noopener noreferrer"
-              id="desktop-cta-btn"
-              className="px-5 py-2 rounded-lg bg-[#f23645] hover:bg-[#d12431] text-white text-sm font-semibold transition-all duration-300 border border-[#f23645] hover:border-[#d12431] shadow-[0_0_15px_rgba(242,54,69,0.3)] hover:shadow-[0_0_20px_rgba(242,54,69,0.5)] flex items-center space-x-2"
-            >
-              <div className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
-              </div>
-              <span>Watch Live Algo Trades</span>
-            </a>
-          </div>
-
           {/* Mobile Menu Toggle */}
           <div className="flex md:hidden">
             <button
@@ -125,22 +108,6 @@ const Navbar = () => {
                   {link.name}
                 </NavLink>
               ))}
-              <div className="pt-4 pb-2 px-3 border-t border-[#2a2e39]/50">
-                <a
-                  href="https://live.algomarketplace.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setIsOpen(false)}
-                  id="mobile-cta-btn"
-                  className="w-full flex items-center justify-center py-3 px-4 rounded-md bg-[#f23645] hover:bg-[#d12431] text-white font-medium shadow-[0_0_15px_rgba(242,54,69,0.25)] transition-all duration-300 border border-[#f23645]"
-                >
-                  <div className="relative flex h-2 w-2 mr-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
-                  </div>
-                  <span>Watch Live Algo Trades</span>
-                </a>
-              </div>
             </div>
           </motion.div>
         )}

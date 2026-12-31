@@ -18,13 +18,6 @@ const Portfolio = () => {
       title: "Multi-Leg Option Selling Scalper",
       category: "Python + OpenAlgo Integration",
       description: "Automated options strategy that executes weekly and monthly Nifty/BankNifty short straddles and strangles based on real-time VIX levels. Features automatic hedge buying for margin benefits and trailing stop losses.",
-      metrics: [
-        { label: "Win Rate", value: "68.2%" },
-        { label: "Sharpe Ratio", value: "2.14" },
-        { label: "Max Drawdown", value: "4.82%" },
-        { label: "Profit Factor", value: "1.92" },
-        { label: "Avg. Slippage", value: "< 0.4%" }
-      ],
       points: [
         "Vectorized execution engine written in Python (FastAPI)",
         "OpenAlgo interface running on secure AWS Lightsail VPS",
@@ -38,13 +31,6 @@ const Portfolio = () => {
       title: "High-Frequency Arbitrage Engine",
       category: "C++ / Python API Core",
       description: "Low-latency triangular and cross-broker arbitrage engine executing across crypto spot/futures and commodity derivative interfaces. Analyzes tick-level order book anomalies to execute orders in under 8 milliseconds.",
-      metrics: [
-        { label: "Win Rate", value: "84.5%" },
-        { label: "Sharpe Ratio", value: "3.28" },
-        { label: "Max Drawdown", value: "1.95%" },
-        { label: "Profit Factor", value: "2.84" },
-        { label: "Execution Speed", value: "< 8ms" }
-      ],
       points: [
         "Core order-book math written in C++ for maximum throughput",
         "Python API wrappers for quick strategy parameter configurations",
@@ -58,13 +44,6 @@ const Portfolio = () => {
       title: "Trend-Following Breakout Bot",
       category: "Pine Script v5 + Webhook Bridge",
       description: "TradingView-native swing trading system utilizing dynamic exponential moving averages and ATR indicators to enter trades on high-volume breakout patterns. Executes trades seamlessly on local broker terminals.",
-      metrics: [
-        { label: "Win Rate", value: "54.1%" },
-        { label: "Sharpe Ratio", value: "1.86" },
-        { label: "Max Drawdown", value: "8.40%" },
-        { label: "Profit Factor", value: "1.65" },
-        { label: "Total Backtest", value: "5 Years" }
-      ],
       points: [
         "Pine Script v5 code optimized for TradingView Strategy Tester",
         "Visual chart buy/sell tag plots and custom panel table dashboards",
@@ -78,13 +57,6 @@ const Portfolio = () => {
       title: "Gold & Forex Grid Trading EA",
       category: "MQL5 Expert Advisor",
       description: "Automated grid trading advisor built for MetaTrader 5, specifically tuned to capture gold (XAUUSD) intra-day volatility. Incorporates smart grid positioning filters to avoid execution during HFT news sweeps.",
-      metrics: [
-        { label: "Win Rate", value: "62.4%" },
-        { label: "Sharpe Ratio", value: "1.68" },
-        { label: "Max Drawdown", value: "11.1%" },
-        { label: "Profit Factor", value: "1.58" },
-        { label: "Account Size", value: "$25,000+" }
-      ],
       points: [
         "MQL5 source file with clean object-oriented architecture",
         "Configured news-filter API integration to suspend trading during CPI/FOMC",
@@ -139,21 +111,6 @@ const Portfolio = () => {
                     </li>
                   ))}
                 </ul>
-              </div>
-
-              {/* Metrics block */}
-              <div className="pt-4 border-t border-[#2a2e39]/50">
-                <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#787b86] mb-3">Simulated Backtest Performance Indicators:</h4>
-                <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 font-mono">
-                  {proj.metrics.map((met, mIdx) => (
-                    <div key={mIdx} className="bg-[#0b0e14] border border-[#2a2e39] p-3 rounded-lg text-center">
-                      <div className="text-[10px] text-[#787b86] uppercase tracking-wide truncate">{met.label}</div>
-                      <div className="text-sm font-extrabold text-white mt-1" style={{ color: met.label === "Max Drawdown" ? "#f23645" : (met.label === "Win Rate" ? "#089981" : "white") }}>
-                        {met.value}
-                      </div>
-                    </div>
-                  ))}
-                </div>
               </div>
             </div>
 
