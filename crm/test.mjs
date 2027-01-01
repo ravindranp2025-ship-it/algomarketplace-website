@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { simulation } from './simulation.mjs';
+import { handle } from './worker.mjs';
 import { services, policy, selection } from '../src/enquiry.js';
 const origin = 'https://algomarketplace.in';
 test('reject unsigned, expired and replayed envelopes while permitting a fresh retry',async()=>{
@@ -24,6 +25,30 @@ function post(sim, patch={}, headers={}) {
     Origin:origin,'Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1',...headers
   },body:JSON.stringify({...input,...patch})}));
 }
+test('Worker uses manual redirects and only follows the Apps Script receipt by GET',async()=>{
+  const {env}=simulation();
+  for(const scenario of ['ok','challenge redirect','wrong host','second redirect']) {
+    const steps=[];
+    const send=async (url,opts)=>{
+      steps.push([url,opts.method||'GET',opts.redirect,!!opts.body]);
+      if(steps.length===1) return scenario==='challenge redirect' ?
+        Response.redirect('https://example.invalid/') :
+        Response.json({success:true,hostname:'algomarketplace.in',action:'enquiry'});
+      if(steps.length===2) return Response.redirect(scenario==='wrong host' ?
+        'https://example.invalid/' : 'https://script.googleusercontent.com/result',303);
+      return scenario==='second redirect' ? Response.redirect('https://example.invalid/') :
+        Response.json({id:'AM-0123456789ABCDEF'});
+    };
+    const res=await post({run:req=>handle(req,env,send)});
+    assert.equal(res.status,scenario==='ok'?200:503);
+    const count=scenario==='challenge redirect'?1:scenario==='wrong host'?2:3;
+    assert.deepEqual(steps,[
+      ['https://challenges.cloudflare.com/turnstile/v0/siteverify','POST','manual',true],
+      [env.CRM_URL,'POST','manual',true],
+      ['https://script.googleusercontent.com/result','GET','manual',false]
+    ].slice(0,count));
+  }
+});
 test('literal RAW row, replay, duplicate key collision, repeated brief and single notification', async()=>{
   const sim=simulation();
   const [a,b]=await Promise.all([post(sim),post(sim)]);

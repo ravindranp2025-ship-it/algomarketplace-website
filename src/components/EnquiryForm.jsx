@@ -44,6 +44,7 @@ export default function EnquiryForm({selected}) {
   const [error,setError] = useState('');
   const [verificationError,setVerificationError] = useState('');
   const [retry,setRetry] = useState(0);
+  const [needsRetry,setNeedsRetry] = useState(false);
   const [receipt,setReceipt] = useState(null);
   const [preview,setPreview] = useState(false);
   useEffect(() => {
@@ -51,10 +52,11 @@ export default function EnquiryForm({selected}) {
       document.getElementById('enquiry-receipt')?.focus();
       return;
     }
+    if (needsRetry) return;
     let closed = false, widget, observer, size, generation = 0;
     const host = challenge.current;
     function fail(message) {
-      if (closed) return;
+      if (closed || request.current.pending) return;
       setToken('');
       setVerificationError(message);
     }
@@ -71,15 +73,16 @@ export default function EnquiryForm({selected}) {
       await loadTurnstile();
       if (closed) return;
       function render() {
-        if (closed) return;
+        if (closed || request.current.pending) return;
         const width = host.getBoundingClientRect().width;
         if (!width) return;
         // Cloudflare flexible requires 300 CSS pixels. Never scale or crop the iframe.
         const next = width >= 300 ? 'flexible' : 'compact';
-        if (size === next) return;
+        // Once compact, keep the same challenge when the container grows again.
+        if (size === next || size === 'compact') return;
         size = next;
         const current = ++generation;
-        const active = () => !closed && current === generation;
+        const active = () => !closed && !request.current.pending && current === generation;
         setToken('');
         setVerificationError('');
         if (widget !== undefined) window.turnstile.remove(widget);
@@ -93,8 +96,9 @@ export default function EnquiryForm({selected}) {
               setVerificationError('');
               setToken(t);
             },
-            'error-callback':() => {
-              if (active()) fail('Verification failed. Retry or use direct WhatsApp chat.');
+            'error-callback':code => {
+              const detail = /^\d{6}$/.test(String(code)) ? ' (Cloudflare '+code+')' : '';
+              if (active()) fail('Verification failed'+detail+'. Retry or use direct WhatsApp chat.');
               return true;
             },
             'expired-callback':() => { if (active()) fail('Verification expired. Please verify again.'); },
@@ -115,9 +119,10 @@ export default function EnquiryForm({selected}) {
       observer?.disconnect();
       if (widget !== undefined) window.turnstile.remove(widget);
     };
-  },[retry,receipt]);
+  },[retry,receipt,needsRetry]);
 
   function refresh() {
+    setNeedsRetry(false);
     setToken('');
     setVerificationError('');
     setRetry(n => n+1);
@@ -139,7 +144,7 @@ export default function EnquiryForm({selected}) {
     setError('');
     try {
       const res = await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({...body,key:request.current.key,token}),signal:AbortSignal.timeout(38000)});
+        body:JSON.stringify({...body,key:request.current.key,token}),signal:AbortSignal.timeout(55000)});
       if (!res.ok) {
         const messages = {400:'Check your details, consent and email format. Reload if the policy has changed.',
           403:'Please verify again.',409:'Your previous request used different details. Contact us before resubmitting.',
@@ -155,7 +160,9 @@ export default function EnquiryForm({selected}) {
     } catch (err) {
       setError(err.name === 'TimeoutError' ? 'The request timed out. Your enquiry may already be saved. Retry without changing the details.' :
         typeof err.cause === 'string' ? err.cause : 'We could not confirm receipt. Retry with the same details or contact us directly.');
-      refresh();
+      // A submitted token is single-use. Only restart on an explicit retry.
+      setToken('');
+      setNeedsRetry(true);
     } finally {
       request.current.pending = false;
       setBusy(false);
@@ -203,7 +210,7 @@ export default function EnquiryForm({selected}) {
       {verificationError && !busy && <p role="alert" className="text-sm text-amber-300">{verificationError}</p>}
       {!token && !busy && <button type="button" onClick={()=>{setError(''); refresh();}} className="text-sm text-blue-400">Retry verification</button>}
       <button className={button} id="submit-form-btn" disabled={busy || !token}>
-        <Send size={17}/> {busy ? 'Submitting…' : token ? 'Submit enquiry' : 'Awaiting verification…'}
+        <Send size={17}/> {busy ? 'Submitting…' : token ? 'Submit enquiry' : needsRetry ? 'Verification required to retry' : 'Awaiting verification…'}
       </button>
     </form>}
   </>;

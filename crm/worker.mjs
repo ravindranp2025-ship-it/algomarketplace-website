@@ -59,7 +59,8 @@ async function store(lead, env, send) {
   if ([302,303].includes(result.status)) {
     const location = new URL(result.headers.get('location'));
     if (location.origin !== 'https://script.googleusercontent.com') throw Error();
-    result = await send(location.href,{redirect:'error',signal});
+    // Workers supports only manual or follow. Reject any further redirect via ok.
+    result = await send(location.href,{redirect:'manual',signal});
   }
   if (!result.ok) throw Error();
   const {id,conflict} = await result.json();
@@ -92,7 +93,7 @@ export async function handle(request, env, send = fetch, expectedOrigin = origin
     if (!lead) return json(400);
     const check = await send('https://challenges.cloudflare.com/turnstile/v0/siteverify',{
       method:'POST',body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:data.token}),
-      signal:AbortSignal.timeout(8000),redirect:'error'
+      signal:AbortSignal.timeout(8000),redirect:'manual'
     });
     if (!check.ok) return json(503);
     const proof = await check.json();
