@@ -4,7 +4,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 const WhatsAppButton = () => {
   // Keep the chat link below the cards so it cannot obscure demo disclosures.
-  const placement = useMatch('/portfolio') ? 'self-end mr-6 mb-6' : 'fixed bottom-6 right-6 z-40';
+  const contact = useMatch('/contact');
+  const placement = useMatch('/portfolio') ? 'self-end mr-6 mb-6'
+    : contact ? 'max-lg:hidden fixed bottom-6 right-6 z-40' : 'fixed bottom-6 right-6 z-40';
   const [showTooltip, setShowTooltip] = useState(false);
 
   useEffect(() => {

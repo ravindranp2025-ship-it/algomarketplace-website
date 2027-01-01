@@ -1,7 +1,19 @@
 name = "algomarketplace-website"
 compatibility_date = "2026-07-10"
 
+main = "crm/worker.mjs"
+
+[[ratelimits]]
+name = "RATE"
+namespace_id = "713024"
+simple = { limit = 6, period = 60 }
+
+[observability]
+enabled = false
+
 [assets]
+binding = "ASSETS"
+run_worker_first = ["/api/enquiries"]
 directory = "./dist"
 not_found_handling = "404-page"
 html_handling = "drop-trailing-slash"

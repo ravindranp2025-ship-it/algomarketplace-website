@@ -1,0 +1,6 @@
+# Worker only. Use Cloudflare secrets for deployment.
+TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET=
+CRM_URL=
+CRM_SECRET=
+# Apps Script properties only: SHEET_ID, NOTIFY_TO and matching CRM_SECRET

@@ -45,7 +45,7 @@ export const guides = {
   '/trading-dashboard-development': {
     name: 'Custom trading dashboard development',
     intro: 'Compare responsive web terminals, mobile algo trading dashboards and dedicated Android or iOS apps. Advanced custom software starts at ₹15,000. Mobile apps are quoted separately.',
-    service: 'Custom Algo Strategy Development',
+    service: 'Advanced Algo Trading Dashboard',
     sections: [
       ['Can a mobile browser handle my dashboard?', 'A responsive web dashboard can work well for checking status, filtering a watchlist or reviewing activity. If you need platform-specific notifications or device integration, ask for a separate mobile app assessment.'],
       ['Which screens should I prototype first?', 'For a NIFTY options dashboard, start with contract search, a detail chart and a way back to the filtered list. A read-only scanner can be scoped separately from order automation. On a phone, test that the selected instrument and timestamp remain visible.'],
@@ -70,10 +70,13 @@ export const articles = {
     name: 'Privacy Policy',
     intro: 'AlgoMarketplace.in collects only the information needed to respond to enquiries, prepare quotations and deliver agreed software projects.',
     sections: [
-      ['Enquiries and project delivery', 'The WhatsApp form asks for a service and a brief project overview. Include a broker name only if relevant. We use the contact details you share to communicate with you.'],
-      ['WhatsApp transfer', 'When you continue to WhatsApp, the information you enter is transferred to WhatsApp in a link before you press Send. The link may remain in your browser history. The website does not store a separate form submission. You can email dev@algomarketplace.in instead.'],
-      ['Confidential information', 'We protect customer strategies and confidential project information and use them only for the agreed work. A non-disclosure agreement (NDA) is available by mutual agreement. Keep passwords, API keys, account details and proprietary trading rules out of initial enquiries.'],
-      ['Website services', 'Cloudflare hosts the website and collects performance data. Google Fonts supplies typefaces. These providers may receive technical information such as your IP address. WhatsApp and email providers handle information under their own privacy policies. Google Analytics 4 is disabled.'],
+      ['Enquiries and project delivery', 'When you submit an enquiry, we collect your name, mobile number, service and project brief, plus any email and budget you provide. We use these details to reply, prepare quotations and manage project follow-up. We record your consent time and privacy policy version. Submitting an enquiry does not subscribe you to marketing communications.'],
+      ['Information storage and security', 'Cloudflare Turnstile checks for spam. We use Google Apps Script to save enquiries in a private Google Sheet and send our team an email notification containing your contact and project details. Access to customer enquiry information is restricted to authorised personnel.'],
+      ['Data retention', 'For enquiries that do not become projects, we delete or anonymise enquiry records and associated notification emails 12 months after the last meaningful contact, unless a legal obligation requires longer retention. For accepted projects, we retain records only as needed for project delivery, agreed support and applicable legal obligations.'],
+      ['Enquiry source', 'To understand how customers find us, we include the landing page path, referring website hostname and available campaign tags with your submission.'],
+      ['WhatsApp transfer', 'Continuing on WhatsApp after submission shares your enquiry reference, selected service and project brief with WhatsApp through a link before you press Send. The link may remain in your browser history. You may instead use direct WhatsApp chat or email dev@algomarketplace.in without submitting the enquiry form.'],
+      ['Confidential information', 'We protect customer strategies and confidential project information and use them only for the agreed work. A non-disclosure agreement (NDA) is available by mutual agreement. Please keep passwords, API keys, account details and proprietary trading rules out of initial enquiries.'],
+      ['Website services', 'Cloudflare hosts the website and collects performance data. Google Fonts supplies typefaces. These providers may receive technical information such as your IP address. WhatsApp and email providers handle information under their respective privacy policies. Google Analytics 4 is disabled.'],
       ['Privacy enquiries', 'Contact dev@algomarketplace.in with questions about your information or to request access, correction or deletion.']
     ]
   },
