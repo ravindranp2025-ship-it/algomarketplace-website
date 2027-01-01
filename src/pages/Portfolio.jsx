@@ -1,72 +1,15 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, MessageCircle, ShieldCheck } from 'lucide-react';
 
-const projects = [
-  {
-    title: 'IndexFlow Pro',
-    category: 'Options scanner',
-    file: 'index_options_orderflow_dashboard.html',
-    image: 'indexflow',
-    description: 'Explore NIFTY and SENSEX options in an interactive scanner. Filter contracts, switch chart views and export sample data.',
-  },
-  {
-    title: 'MTF Auction V3',
-    category: 'Market visualization',
-    file: 'MTF_Auction_V3_Approved_Levels_Design.html',
-    image: 'mtf-auction',
-    description: 'Compare NIFTY 50 and BANK NIFTY in a read-only dashboard. Each chart shows a sample spot price against marked market levels.',
-  },
-  {
-    title: 'ATLAS R9 Options Desk',
-    category: 'Options dashboard',
-    file: 'ATLAS_R9.html',
-    image: 'ATLAS_R9',
-    description: 'Compare three index panels, switch volume views and step through simulated ticket activity.',
-  },
-  {
-    title: 'VBT Garuda',
-    category: 'Trading workspace',
-    file: 'VBT_Garuda_Dashboard_V4.html',
-    image: 'VBT_Garuda_Dashboard_V4',
-    description: 'Explore paired option charts, switch themes and search or export fictional order records.',
-  },
-  {
-    title: 'Order Flow Trading Terminal',
-    category: 'Market replay',
-    file: 'Order_Flow_Algo_Trading_Terminal_Advanced.html',
-    image: 'Order_Flow_Algo_Trading_Terminal_Advanced',
-    description: 'Replay synthetic candles, inspect price levels and switch between footprint and candlestick views.',
-  },
-  {
-    title: 'Scalper10 Market Simulator',
-    category: 'Tick replay',
-    file: 'Scalper10_Simulation_V2.html',
-    image: 'Scalper10_Simulation_V2',
-    description: 'Follow two animated premium charts and review scripted events at your own pace.',
-  },
-  {
-    title: 'Top FNO Trading Dashboard',
-    category: 'Stock scanner',
-    file: 'top_fno_trading_dashboard_v3.html',
-    image: 'top_fno_trading_dashboard_v3',
-    description: 'Scan sample movers, build a watchlist and open local chart previews for individual stocks and options.',
-  },
-  {
-    title: 'ATLAS Strategy Model Lab',
-    category: 'Data visualization',
-    file: 'ATLAS_Strategy_Model_Lab.html',
-    image: 'ATLAS_Strategy_Model_Lab',
-    description: 'Switch between sample datasets, compare chart views and download the displayed series as a CSV file.',
-  },
-];
+import { projects } from '../projects';
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, index }) {
   const { title, category, file, image, description } = project;
   const message = `Hello, I viewed your ${title} software demonstration. I am interested in developing similar customized software. Please share the details.`;
 
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-[#2a2e39] bg-[#131722]">
-      <img src={`/demos/${image}.png`} alt={`${title} dashboard preview`} width="1440" height="900" className="w-full border-b border-[#2a2e39]" />
+      <img loading={index < 2 ? 'eager' : 'lazy'} decoding="async" src={`/demos/${image}.png`} alt={`${title} — simulated ${category.toLowerCase()} screen`} width="1440" height="900" className="w-full border-b border-[#2a2e39]" />
       <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
         <div>
           <p className="text-xs font-mono uppercase tracking-widest text-blue-400">{category}</p>
@@ -78,7 +21,7 @@ function ProjectCard({ project }) {
           This software demonstration uses simulated market and trading data for illustrative purposes only. It does not represent actual trading activity, verified investment performance or live broker execution.
         </div>
         <div className="flex flex-wrap gap-3 text-sm font-semibold">
-          <a href={`/demos/${file}`} target="_blank" rel="noopener noreferrer"
+          <a href={`/demos/${file.replace(/\.html$/, '')}`} target="_blank" rel="noopener noreferrer"
             className="flex flex-auto items-center justify-center gap-2 rounded-lg bg-[#2962ff] px-3 py-3 text-white hover:bg-[#1e4bd8]">
             Open Demo Terminal <ArrowUpRight size={17} />
           </a>
@@ -104,7 +47,7 @@ const Portfolio = () => {
         </p>
       </header>
       <div className="grid gap-6 lg:grid-cols-2">
-        {projects.map(project => <ProjectCard key={project.file} project={project} />)}
+        {projects.map((project, index) => <ProjectCard index={index} key={project.file} project={project} />)}
       </div>
 
       {/* NDA notice callout */}
@@ -114,9 +57,9 @@ const Portfolio = () => {
             <ShieldCheck className="h-6 w-6" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-white">We prioritize Intellectual Property Protection</h3>
+            <h2 className="text-base font-bold text-white">We prioritize Intellectual Property Protection</h2>
             <p className="text-xs text-[#787b86] leading-relaxed">
-              We sign Non-Disclosure Agreements (NDAs) prior to discussing complex trading structures. Your edge remains strictly your own.
+              We protect customer strategies and confidential information. An NDA is available by mutual agreement.
             </p>
           </div>
         </div>

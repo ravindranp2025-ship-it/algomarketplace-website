@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { 
   FileText, 
@@ -8,7 +7,7 @@ import {
   CheckCircle, 
   Users, 
   Code2, 
-  ShieldAlert,
+
   ArrowRight
 } from 'lucide-react';
 
@@ -16,31 +15,31 @@ const About = () => {
   const steps = [
     {
       step: "01",
-      title: "Logic Mapping & Requirement NDA",
+      title: "Requirements and confidentiality",
       icon: <FileText className="h-6 w-6 text-[#2962ff]" />,
-      description: "We work with you to map out your manual entry, exit, stop loss, trailing stop, and position sizing logic. We execute a strict mutual NDA before reviewing proprietary trade logic.",
-      timeframe: "Days 1 - 3"
+      description: "We work with you to map out your manual entry, exit, stop loss, trailing stop, and position sizing logic. An NDA is available by mutual agreement.",
+      timeframe: "Scoping"
     },
     {
       step: "02",
       title: "Backtesting Validation & Refactoring",
       icon: <Cpu className="h-6 w-6 text-[#089981]" />,
-      description: "We build a backtesting model in Python or Pine Script to test the logic across 5+ years of historical data. We check the Sharpe Ratio, Profit Factor, and Max Drawdown, refactoring logic to optimize parameters.",
-      timeframe: "Days 4 - 8"
+      description: "We build a backtesting model in Python or Pine Script to test the logic across the agreed historical data range. We check the Sharpe Ratio, Profit Factor, and Max Drawdown, refactoring logic to optimize parameters.",
+      timeframe: "Development"
     },
     {
       step: "03",
       title: "Sandbox API Dry-Run / Paper Trading",
       icon: <Activity className="h-6 w-6 text-[#2962ff]" />,
       description: "We deploy the strategy on a simulated paper-trading account (Sandbox broker terminal). This allows us to observe order submission latencies, evaluate slippage, and optimize bid-ask execution dynamics.",
-      timeframe: "Days 9 - 14"
+      timeframe: "Testing"
     },
     {
       step: "04",
       title: "VPS Setup & Live Execution Deployment",
       icon: <Send className="h-6 w-6 text-[#089981]" />,
-      description: "We set up a virtual private server (VPS) running 24/7. We establish telemetry alerts, auto-restart systems, daily reports, and connect to telegram alerts. The strategy is now live and stable.",
-      timeframe: "Day 15+"
+      description: "We set up a virtual private server (VPS) running 24/7. We establish telemetry alerts, auto-restart systems, daily reports, and connect to telegram alerts. Deployment requires your approval.",
+      timeframe: "Delivery"
     }
   ];
 
@@ -50,10 +49,10 @@ const About = () => {
       {/* 1. Header Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-7 space-y-6 text-left">
-          <h1 className="text-xs font-mono font-bold tracking-wider text-[#2962ff] uppercase">Who We Are</h1>
-          <p className="text-4xl font-extrabold text-white sm:text-5xl leading-tight">
-            Bridging Quantitative Logic & Execution Software
-          </p>
+          <p className="text-xs font-mono font-bold tracking-wider text-[#2962ff] uppercase">Who We Are</p>
+          <h1 className="text-4xl font-extrabold text-white sm:text-5xl leading-tight">
+            About AlgoMarketplace.in
+          </h1>
           <div className="h-1 w-20 bg-[#2962ff] rounded-full"></div>
           <p className="text-[#787b86] text-base leading-relaxed">
             AlgoMarketplace.in is a dedicated quantitative software development agency. We are not financial advisors, fund managers, or market analysts. We are developers who specialize in coding clean, low-latency, and resilient algorithmic execution layers.
@@ -73,7 +72,7 @@ const About = () => {
           <ul className="space-y-4 text-sm text-[#d1d4dc]">
             <li className="flex items-start space-x-3">
               <CheckCircle className="h-5 w-5 text-[#089981] shrink-0 mt-0.5" />
-              <span><strong>100% Client Ownership</strong>: We hand over all raw source code. No licenses.</span>
+              <span><strong>Source code ownership</strong>: Confirm the custom files and third-party licenses in your agreement.</span>
             </li>
             <li className="flex items-start space-x-3">
               <CheckCircle className="h-5 w-5 text-[#089981] shrink-0 mt-0.5" />
@@ -81,7 +80,7 @@ const About = () => {
             </li>
             <li className="flex items-start space-x-3">
               <CheckCircle className="h-5 w-5 text-[#089981] shrink-0 mt-0.5" />
-              <span><strong>Data Privacy Protection</strong>: We never lease, trade, or share your proprietary strategy models.</span>
+              <span><strong>Data Privacy Protection</strong>: We protect your strategy and confidential project information.</span>
             </li>
           </ul>
         </div>
@@ -90,11 +89,11 @@ const About = () => {
       {/* 2. Process Pipeline Timeline */}
       <section id="development-pipeline-section" className="space-y-12">
         <div className="text-center space-y-4 max-w-2xl mx-auto">
-          <h2 className="text-xs font-mono font-bold tracking-wider text-[#089981] uppercase">Workflow</h2>
+          <h2 className="text-xs font-mono font-bold tracking-wider text-[#089981] uppercase">Example development timeline</h2>
           <p className="text-3xl font-extrabold text-white">Our 4-Step Development Pipeline</p>
           <div className="h-1 w-16 bg-[#089981] mx-auto rounded-full"></div>
           <p className="text-[#787b86] text-sm">
-            We follow a structured engineering lifecycle to translate raw requirements into robust live scripts.
+            These example stages depend on the scope of your project. Delivery timelines are agreed in your individual quotation.
           </p>
         </div>
 
@@ -138,7 +137,7 @@ const About = () => {
             Ready to convert your strategy into clean code?
           </h2>
           <p className="text-sm text-[#787b86] max-w-2xl leading-relaxed">
-            Reach out for a quick project review under NDA. We analyze manual rules and suggest broker API integrations.
+            Ask about an NDA before a confidential project review. We analyze manual rules and suggest broker API integrations.
           </p>
         </div>
         <div className="shrink-0 w-full md:w-auto">

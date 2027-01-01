@@ -1,12 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { 
   Shield, 
-  Cpu, 
   Terminal, 
   Zap, 
-  Clock, 
   Code, 
   ChevronDown, 
   ChevronUp, 
@@ -22,26 +20,11 @@ const Home = () => {
   const [activeFaq, setActiveFaq] = useState(null);
 
   const faqs = [
-    {
-      question: "Which brokers and platforms do your algorithms support?",
-      answer: "We build broker-agnostic systems. Our integrations work with major Indian brokers (Zerodha, AngelOne, Fyers, Dhan, AliceBlue, IIFL) using OpenAlgo, and global platforms (Interactive Brokers, Binance) as well as MT4/MT5 platforms."
-    },
-    {
-      question: "Do I get full ownership of the source code?",
-      answer: "Yes, absolutely. We hand over 100% of the proprietary source code upon project completion. There are no licensing lock-ins, recurring code fees, or hidden charges."
-    },
-    {
-      question: "How do you connect TradingView alerts to live execution?",
-      answer: "We write customized Pine Script strategies on TradingView. When an alert condition triggers, TradingView sends a secure webhook payload to a dedicated cloud server we deploy for you. The execution engine receives it and submits the order to your broker API in under 50 milliseconds."
-    },
-    {
-      question: "How is the automated system hosted and maintained?",
-      answer: "We set up lightweight, low-latency Virtual Private Servers (VPS) on cloud platforms like AWS, DigitalOcean, or Contabo. We configure auto-restart services, telemetry alerts, and logging systems to ensure 99.9% execution uptime."
-    },
-    {
-      question: "Can we run backtesting and paper trading first?",
-      answer: "We mandate strict validation. Every strategy undergoes historical backtesting (up to 5+ years of tick-by-tick data) to analyze drawdown and Sharpe ratio. We then deploy it on paper-trading (simulated broker environment) for a minimum of 2 weeks to verify live slippage before committing actual capital."
-    }
+    { question: 'How much does algo trading software development cost in India?', answer: 'Our Tradetron and MT5 EA packages are ₹6,000 each. Advanced custom development starts at ₹15,000. Mobile apps need a separate quote. Check recurring hosting, data and broker fees separately.' },
+    { question: 'What should I share for a quote?', answer: 'Start with the platform, broker, market, screens and testing needs. Keep passwords, API credentials and proprietary rules private. Ask about an NDA before discussing confidential details.' },
+    { question: 'Can you connect TradingView alerts to my broker?', answer: 'We develop Pine Script alerts and webhook integrations. Tell us which broker you use and whether you need notifications, a dashboard or execution. We check the supported features before scoping the work.' },
+    { question: 'Can we test with simulated data first?', answer: 'Yes. Historical replay checks recorded inputs. Paper trading lets you review how the software responds to events without sending live orders. Neither test establishes future returns.' },
+    { question: 'Do I receive source code?', answer: 'Your individual quotation specifies source code ownership and the files included in delivery.' }
   ];
 
   const features = [
@@ -53,7 +36,7 @@ const Home = () => {
     {
       icon: <Lock className="h-6 w-6 text-[#089981]" />,
       title: "IP Protection & Privacy",
-      description: "Your proprietary logic is fully secured. We sign strict Non-Disclosure Agreements (NDAs) to protect your intellectual trading edge."
+      description: "We protect your strategy and confidential information. An NDA is available by mutual agreement."
     },
     {
       icon: <Database className="h-6 w-6 text-[#2962ff]" />,
@@ -78,14 +61,14 @@ const Home = () => {
   ];
 
   const stats = [
-    { label: "Developed Systems", value: "340+" },
-    { label: "Broker API Integrations", value: "18+" },
-    { label: "Execution Latency", value: "< 50ms" },
-    { label: "Client Retention Rate", value: "94.8%" }
+    { label: "Software demos", value: "8" },
+    { label: "Development", value: "Python" },
+    { label: "Automation", value: "MT5" },
+    { label: "Integration", value: "OpenAlgo" }
   ];
 
   return (
-    <div id="home-page-container" className="space-y-24 pb-20">
+    <div id="home-page-container" className="space-y-24 pb-20 overflow-x-clip">
       {/* 1. Hero Section */}
       <section id="hero-section" className="relative pt-12 md:pt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Glow Background elements */}
@@ -101,9 +84,9 @@ const Home = () => {
             </div>
             
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight font-sans">
-              Automate Your Trading. <br />
+              Custom Algo Trading <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2962ff] to-[#089981]">
-                Scale Your Edge.
+                Software Development
               </span>
             </h1>
 
@@ -151,7 +134,7 @@ const Home = () => {
           {/* Hero Right - Candlestick chart simulation */}
           <div className="lg:col-span-5 w-full">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
@@ -164,8 +147,8 @@ const Home = () => {
       {/* 2. Short Service Summary Section */}
       <section id="services-intro-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-4 mb-16">
-          <h2 className="text-xs font-mono font-bold tracking-wider text-[#2962ff] uppercase">Core Services</h2>
-          <p className="text-3xl sm:text-4xl font-extrabold text-white">What We Develop</p>
+          <p className="text-xs font-mono font-bold tracking-wider text-[#2962ff] uppercase">Core Services</p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white">What We Develop</h2>
           <div className="h-1 w-16 bg-[#2962ff] mx-auto rounded-full"></div>
           <p className="text-[#787b86] max-w-2xl mx-auto text-sm">
             Professional code execution models custom-tailored to support popular brokers, scripting engines, and platforms.
@@ -177,17 +160,17 @@ const Home = () => {
             {
               title: "Python Algo Trading Development",
               desc: "Deploy highly customized setups. We code logic utilizing libraries like Pandas, NumPy, and TA-Lib with direct web sockets connectivity for Indian & global brokers.",
-              link: "/services"
+              link: "/python-algo-development"
             },
             {
               title: "TradingView Pine Script Development",
               desc: "Turn manual charting strategies into functional scripts. We write custom indicators, alerts, alerts-to-webhook structures, and multi-indicator scanners.",
-              link: "/services"
+              link: "/services#service-card-pine-script-development"
             },
             {
               title: "MT4/MT5 Expert Advisor Development",
               desc: "Automated forex, indices, and commodity execution coded in MQL4 or MQL5. Built with rigid capital allocation parameters and high-resolution testing.",
-              link: "/services"
+              link: "/mt5-ea-development"
             }
           ].map((item, idx) => (
             <div key={idx} className="glass-card p-6 rounded-2xl flex flex-col justify-between transition-all duration-300 group">
@@ -214,8 +197,8 @@ const Home = () => {
         <div className="absolute inset-0 bg-radial-gradient from-transparent to-[#0b0e14]/50 pointer-events-none"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center space-y-4 mb-16">
-            <h2 className="text-xs font-mono font-bold tracking-wider text-[#089981] uppercase">Engineering Edge</h2>
-            <p className="text-3xl sm:text-4xl font-extrabold text-white">Why Choose AlgoMarketplace.in?</p>
+            <p className="text-xs font-mono font-bold tracking-wider text-[#089981] uppercase">Engineering Edge</p>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-white">Why Choose AlgoMarketplace.in?</h2>
             <div className="h-1 w-16 bg-[#089981] mx-auto rounded-full"></div>
             <p className="text-[#787b86] max-w-2xl mx-auto text-sm">
               We operate strictly as financial software engineers. We prioritize execution safety, capital security, and robust code.
@@ -241,8 +224,8 @@ const Home = () => {
       {/* 4. Interactive Accordion FAQ Section */}
       <section id="faq" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-4 mb-16">
-          <h2 className="text-xs font-mono font-bold tracking-wider text-[#2962ff] uppercase">Support</h2>
-          <p className="text-3xl sm:text-4xl font-extrabold text-white">Frequently Asked Questions</p>
+          <p className="text-xs font-mono font-bold tracking-wider text-[#2962ff] uppercase">Support</p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white">Frequently Asked Questions</h2>
           <div className="h-1 w-16 bg-[#2962ff] mx-auto rounded-full"></div>
         </div>
 
@@ -255,6 +238,7 @@ const Home = () => {
                 className="bg-[#131722]/80 border border-[#2a2e39] rounded-xl overflow-hidden transition-colors"
               >
                 <button
+                  aria-expanded={isActive}
                   onClick={() => setActiveFaq(isActive ? null : idx)}
                   className="w-full flex items-center justify-between p-5 text-left font-semibold text-white hover:bg-[#1e222d]/60 transition-colors"
                 >

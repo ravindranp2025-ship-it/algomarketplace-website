@@ -1,4 +1,4 @@
-import React from 'react';
+import { guides } from '../content';
 import { Link } from 'react-router-dom';
 import { 
   Code, 
@@ -98,14 +98,22 @@ const Services = () => {
     <div id="services-page-container" className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
       {/* Page Header */}
       <div className="text-center space-y-4 max-w-3xl mx-auto">
-        <h1 className="text-xs font-mono font-bold tracking-wider text-[#2962ff] uppercase">Services Suite</h1>
-        <p className="text-4xl font-extrabold text-white sm:text-5xl">Our Development Offerings</p>
+        <p className="text-xs font-mono font-bold tracking-wider text-[#2962ff] uppercase">Services Suite</p>
+        <h1 className="text-4xl font-extrabold text-white sm:text-5xl">Algo Trading Software Development Services</h1>
         <div className="h-1 w-20 bg-[#2962ff] mx-auto rounded-full"></div>
         <p className="text-[#787b86] text-base leading-relaxed">
-          We combine quantitative research principles with modern software architectures to code performant algo strategies. Handing you complete source code with zero licensing lockups.
+          We combine quantitative research principles with modern software architectures to code performant algo strategies. Your individual quotation specifies source code ownership.
         </p>
       </div>
 
+      <section className="glass-card rounded-2xl p-6 space-y-4">
+        <h2 className="text-xl font-bold text-white">Compare development options</h2>
+        <h3 className="font-semibold text-white">Which platform suits NIFTY options automation?</h3>
+        <p>Choose Tradetron for supported platform workflows, Python for custom processing and broker APIs, or a dashboard for monitoring contracts and reviewing activity. A dashboard alone does not imply automated execution.</p>
+        <div className="flex flex-wrap gap-3">
+          {Object.entries(guides).map(([path, guide]) => <Link className="rounded-lg border border-slate-700 p-3 text-sm text-blue-300 hover:border-blue-400" key={path} to={path}>{guide.name}</Link>)}
+        </div>
+      </section>
       {/* Services Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8">
         {serviceList.map((service, index) => (
@@ -146,7 +154,7 @@ const Services = () => {
 
               {/* Platform compatibility badges */}
               <div className="space-y-2 pt-4">
-                <h4 className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#787b86]">Compatible Platforms:</h4>
+                <h3 className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#787b86]">Compatible Platforms:</h3>
                 <div className="flex flex-wrap gap-1.5">
                   {service.platforms.map((plat, pIdx) => (
                     <span 
@@ -180,11 +188,11 @@ const Services = () => {
         <div className="space-y-3 max-w-2xl">
           <div className="inline-flex items-center space-x-1.5 bg-[#089981]/10 border border-[#089981]/20 px-2.5 py-1 rounded text-xs text-[#089981] font-semibold">
             <ShieldCheck className="h-3.5 w-3.5" />
-            <span>100% Secure Proprietary Code Handover</span>
+            <span>Project quotation</span>
           </div>
           <h2 className="text-2xl font-bold text-white font-sans">Have a custom indicator or logic idea?</h2>
           <p className="text-sm text-[#787b86] leading-relaxed">
-            All code built is signed under NDA. Your secret trading rules are compiled into secure, clean software interfaces that you own completely.
+            We protect confidential trading rules. An NDA is available by mutual agreement.
           </p>
         </div>
         <div className="shrink-0 w-full md:w-auto">

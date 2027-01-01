@@ -1,0 +1,49 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createServer } from 'vite';
+import { pages, demos, head, origin } from '../src/seo.js';
+
+const read = path => readFileSync('dist' + path, 'utf8');
+const save = (path, html) => writeFileSync('dist' + path, html);
+const template = read('/index.html');
+const server = await createServer({
+  server: { middlewareMode: true, hmr: false, watch: null },
+  appType: 'custom', optimizeDeps: { noDiscovery: true }
+});
+try {
+  const { render } = await server.ssrLoadModule('/src/render.jsx');
+  for (const path of [...Object.keys(pages), '/404']) {
+    const content = await render(path);
+    if (content.includes('<!--$?-->') || !content.includes('<h1')) throw Error('Incomplete HTML for ' + path);
+    const tags = head(path).replace(/<(title|link|meta|script)\b/g, '<$1 data-seo');
+    save((path === '/' ? '/index' : path) + '.html', template
+      .replace('</head>', () => tags + '</head>')
+      .replace('<div id="root"></div>', () => '<div id="root">' + content + '</div>'));
+  }
+} finally {
+  await server.close();
+}
+
+// Enhance built copies without touching the original terminal scripts.
+for (const [path, demo] of Object.entries(demos)) {
+  const file = '/demos/' + demo.file;
+  const html = read(file);
+  if (!html.includes('DEMO — SIMULATED DATA') || !html.includes('<title>')) throw Error(file);
+  const body = html.replace(/<meta\s+name="description"[^>]*>/gi, '')
+    .replace(/<title>.*?<\/title>/, () => head(path))
+    .replace(/<div class="brand">(ORDER FLOW .*?Trading Terminal)<\/div>/,
+      '<h1 class="brand" style="margin:0">$1</h1>')
+    .replace('<div>VBT Garuda<small>TRADING TERMINAL</small></div>',
+      '<h1 style="font:inherit;margin:0">VBT Garuda<small>TRADING TERMINAL</small></h1>');
+  const summary = '<div role="region" aria-label="About this demonstration" style="position:static;display:block;width:100%;height:auto;padding:16px;box-sizing:border-box;background:#131722;color:#e2e8f0;font:14px/1.6 system-ui;text-align:center">' +
+    '<strong>' + demo.title + '</strong> · ' + demo.description +
+    ' <a style="color:#93c5fd;text-decoration:underline" href="/portfolio">Browse all software demos</a></div>';
+  save(file, body.replace('</body>', () => summary + '</body>'));
+  readFileSync('dist/demos/' + demo.image + '.png');
+}
+const urls = [...Object.keys(pages), ...Object.keys(demos)];
+const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  urls.map(path => '  <url><loc>' + origin + path + '</loc></url>').join('\n') + '\n</urlset>\n';
+if (read('/sitemap.xml').replaceAll('\r', '') !== sitemap) throw Error('Update public/sitemap.xml to match canonical routes.');
+save('/llms.txt', '# AlgoMarketplace.in\n\n> Custom trading software development. Public demonstrations use simulated data only.\n\n## Services and customer information\n\n' +
+  Object.entries(pages).map(([path,[name]]) => '- [' + name + '](' + origin + path + ')').join('\n') +
+  '\n\n## Simulated interfaces\n\n' + Object.entries(demos).map(([path,item]) => '- [' + item.title + '](' + origin + path + ')').join('\n') + '\n');

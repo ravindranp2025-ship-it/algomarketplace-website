@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { Menu, X, TrendingUp } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -72,11 +72,11 @@ const Navbar = () => {
               onClick={() => setIsOpen(!isOpen)}
               id="mobile-menu-toggle"
               type="button"
-              className="inline-flex items-center justify-center p-2 rounded-md text-[#d1d4dc] hover:text-white hover:bg-[#1c2030] focus:outline-none"
+              className="inline-flex items-center justify-center p-2.5 rounded-md text-[#d1d4dc] hover:text-white hover:bg-[#1c2030] focus:outline-none"
               aria-controls="mobile-menu"
               aria-expanded={isOpen}
             >
-              <span className="sr-only">Open main menu</span>
+              <span className="sr-only">{isOpen ? 'Close main menu' : 'Open main menu'}</span>
               {isOpen ? <X className="block h-6 w-6" /> : <Menu className="block h-6 w-6" />}
             </button>
           </div>

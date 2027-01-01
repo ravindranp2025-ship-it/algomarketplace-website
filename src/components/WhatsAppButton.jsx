@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useMatch } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -24,7 +24,6 @@ const WhatsAppButton = () => {
     };
   }, []);
 
-  // Target phone number: placeholder or default for business (e.g. +91 9876543210 or general contact link)
   const whatsappUrl = "https://wa.me/919686928568?text=Hello%20AlgoMarketplace,%20I'm%20interested%20in%20custom%20algo%20development%20services.";
 
   return (
@@ -39,11 +38,11 @@ const WhatsAppButton = () => {
             initial={{ opacity: 0, x: 20, scale: 0.9 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 10, scale: 0.95 }}
-            className="hidden sm:flex items-center bg-[#131722] border border-[#2a2e39] text-[#d1d4dc] text-xs font-semibold py-2.5 px-4 rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.5)] cursor-pointer group hover:border-[#089981]/50 hover:bg-[#1e222d] transition-all duration-300"
+            className="hidden lg:flex items-center bg-[#131722] border border-[#2a2e39] text-[#d1d4dc] text-xs font-semibold py-2.5 px-4 rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.5)] cursor-pointer group hover:border-[#089981]/50 hover:bg-[#1e222d] transition-all duration-300"
           >
             <span className="mr-1">Chat with an</span>
             <span className="text-[#089981] group-hover:underline">Algo Expert</span>
-            <span className="ml-1 text-[#787b86]">Online</span>
+            <span className="ml-1 text-[#787b86]">WhatsApp</span>
           </motion.a>
         )}
       </AnimatePresence>

@@ -1,0 +1,58 @@
+export const projects = [
+  {
+    title: 'IndexFlow Pro',
+    category: 'Options scanner',
+    file: 'index_options_orderflow_dashboard.html',
+    image: 'indexflow',
+    description: 'Explore NIFTY and SENSEX options in an interactive scanner. Filter contracts, switch chart views and export sample data.',
+  },
+  {
+    title: 'MTF Auction V3',
+    category: 'Market visualization',
+    file: 'MTF_Auction_V3_Approved_Levels_Design.html',
+    image: 'mtf-auction',
+    description: 'Compare NIFTY 50 and BANK NIFTY in a read-only dashboard. Each chart shows a sample spot price against marked market levels.',
+  },
+  {
+    title: 'ATLAS R9 Options Desk',
+    category: 'Options dashboard',
+    file: 'ATLAS_R9.html',
+    image: 'ATLAS_R9',
+    description: 'Compare three index panels, switch volume views and step through simulated ticket activity.',
+  },
+  {
+    title: 'VBT Garuda',
+    category: 'Trading workspace',
+    file: 'VBT_Garuda_Dashboard_V4.html',
+    image: 'VBT_Garuda_Dashboard_V4',
+    description: 'Explore paired option charts, switch themes and search or export fictional order records.',
+  },
+  {
+    title: 'Order Flow Trading Terminal',
+    category: 'Market replay',
+    file: 'Order_Flow_Algo_Trading_Terminal_Advanced.html',
+    image: 'Order_Flow_Algo_Trading_Terminal_Advanced',
+    description: 'Replay synthetic candles, inspect price levels and switch between footprint and candlestick views.',
+  },
+  {
+    title: 'Scalper10 Market Simulator',
+    category: 'Tick replay',
+    file: 'Scalper10_Simulation_V2.html',
+    image: 'Scalper10_Simulation_V2',
+    description: 'Follow two animated premium charts and review scripted events at your own pace.',
+  },
+  {
+    title: 'Top FNO Trading Dashboard',
+    category: 'Stock scanner',
+    file: 'top_fno_trading_dashboard_v3.html',
+    image: 'top_fno_trading_dashboard_v3',
+    description: 'Scan sample movers, build a watchlist and open local chart previews for individual stocks and options.',
+  },
+  {
+    title: 'ATLAS Strategy Model Lab',
+    category: 'Data visualization',
+    file: 'ATLAS_Strategy_Model_Lab.html',
+    image: 'ATLAS_Strategy_Model_Lab',
+    description: 'Switch between sample datasets, compare chart views and download the displayed series as a CSV file.',
+  },
+];

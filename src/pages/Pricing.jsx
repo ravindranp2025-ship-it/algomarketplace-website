@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -23,50 +22,6 @@ const getWhatsAppUrl = (packageName, priceLabel) => {
 };
 
 const Pricing = () => {
-  // Dynamic SEO title, meta description, and canonical URL without extra dependencies
-  useEffect(() => {
-    const previousTitle = document.title;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    const previousDesc = metaDesc ? metaDesc.getAttribute('content') : '';
-
-    let canonicalLink = document.querySelector('link[rel="canonical"]');
-    const hadCanonical = Boolean(canonicalLink);
-    const previousCanonical = canonicalLink ? canonicalLink.getAttribute('href') : '';
-
-    const ogUrl = document.querySelector('meta[property="og:url"]');
-    const previousOgUrl = ogUrl ? ogUrl.getAttribute('content') : '';
-
-    document.title = 'Algo Trading Development Pricing | AlgoMarketplace.in';
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        'Transparent pricing for custom algo trading development in India: Tradetron strategies (₹6,000), MT5 Expert Advisors (₹6,000), Advanced Custom Algo systems (from ₹15,000), and custom Mobile Apps.'
-      );
-    }
-
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
-    }
-    canonicalLink.setAttribute('href', 'https://algomarketplace.in/pricing');
-
-    if (ogUrl) {
-      ogUrl.setAttribute('content', 'https://algomarketplace.in/pricing');
-    }
-
-    return () => {
-      document.title = previousTitle;
-      if (metaDesc) metaDesc.setAttribute('content', previousDesc);
-      if (ogUrl) ogUrl.setAttribute('content', previousOgUrl);
-      if (hadCanonical && canonicalLink) {
-        canonicalLink.setAttribute('href', previousCanonical);
-      } else if (canonicalLink && canonicalLink.parentNode) {
-        canonicalLink.parentNode.removeChild(canonicalLink);
-      }
-    };
-  }, []);
-
   const packages = [
     {
       id: 'tradetron',
@@ -153,7 +108,7 @@ const Pricing = () => {
         'Mobile app development is not included in the ₹15,000 package'
       ],
       excludedNote: null,
-      contactService: 'Custom Algo Strategy Development',
+      contactService: 'Mobile App Development',
       whatsappText: 'Mobile App Development'
     }
   ];
@@ -310,7 +265,7 @@ const Pricing = () => {
               <motion.div
                 key={pkg.id}
                 id={`pricing-card-${pkg.id}`}
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: idx * 0.08 }}
                 className={`relative rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 ${
@@ -422,14 +377,17 @@ const Pricing = () => {
       </section>
 
       {/* Package Comparison Table */}
+      <section className="max-w-4xl mx-auto px-6 space-y-4 text-slate-300">
+        <h2 className="text-2xl font-bold text-white">What will my development quote cover?</h2>
+        <p>Tradetron strategy development and MT5 EA development each cost ₹6,000 for the listed scope. Advanced custom software starts at ₹15,000. A dedicated mobile app requires a separate quote.</p>
+        <p>Ask for a written breakdown of delivery milestones, taxes, testing, support and revisions. List your broker, data source and required screens so the developer can separate one-time work from recurring third-party costs.</p>
+        <Link className="inline-block text-blue-400 underline" to="/project-brief">Prepare a brief for comparable quotes</Link>
+      </section>
+
       <section id="pricing-comparison-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-10">
-          <h2 className="text-xs font-mono font-bold tracking-wider text-[#2962ff] uppercase">
-            Side-by-Side Overview
-          </h2>
-          <p className="text-3xl sm:text-4xl font-extrabold text-white">
-            Compare Development Packages
-          </p>
+          <p className="text-xs font-mono font-bold tracking-wider text-[#2962ff] uppercase">Side-by-Side Overview</p>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-white">Compare Development Packages</h2>
           <div className="h-1 w-16 bg-[#2962ff] mx-auto rounded-full" />
         </div>
 
@@ -498,7 +456,7 @@ const Pricing = () => {
           <div className="space-y-2">
             <h2 className="text-lg font-bold text-white">Additional Charges & Third-Party Costs</h2>
             <p className="text-sm text-[#787b86] leading-relaxed">
-              Please note that <strong className="text-[#d1d4dc]">third-party subscriptions, broker API charges, VPS hosting, and additional modifications may be charged separately</strong>. All development fees are scoped transparently before work begins.
+              <strong className="text-[#d1d4dc]">Third-party subscriptions, broker charges, VPS and hosting costs are separate</strong> unless explicitly included in your quotation. Additional requirements outside the agreed scope may require a separate quotation.
             </p>
             <p className="text-xs text-[#787b86] leading-relaxed flex items-start space-x-1.5 pt-1">
               <ShieldCheck className="h-4 w-4 text-[#089981] shrink-0 mt-0.5" />

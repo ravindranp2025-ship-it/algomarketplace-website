@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowUp, ArrowDown, Activity, RefreshCw } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Activity, RefreshCw } from 'lucide-react';
 
 const ChartWidget = () => {
   const [candles, setCandles] = useState([
@@ -18,7 +17,7 @@ const ChartWidget = () => {
 
   const [currentPrice, setCurrentPrice] = useState(171.25);
   const [priceChange, setPriceChange] = useState(0.85);
-  const [signals, setSignals] = useState([
+  const [signals] = useState([
     { index: 4, type: 'BUY', price: 158.40 },
     { index: 7, type: 'BUY', price: 153.80 },
     { index: 9, type: 'SELL', price: 170.10 }
@@ -67,17 +66,17 @@ const ChartWidget = () => {
   return (
     <div id="chart-widget-panel" className="w-full glass-card rounded-2xl overflow-hidden border border-[#2a2e39] font-mono select-none">
       {/* Chart Header Bar */}
-      <div className="bg-[#131722] border-b border-[#2a2e39] px-4 py-3 flex items-center justify-between">
+      <div className="bg-[#131722] border-b border-[#2a2e39] px-4 py-3 flex flex-wrap gap-2 items-center justify-between">
         <div className="flex items-center space-x-3">
           <div className="flex items-center space-x-1.5 bg-[#2962ff]/10 px-2.5 py-1 rounded text-xs text-[#2962ff] font-semibold border border-[#2962ff]/20">
             <Activity className="h-3.5 w-3.5" />
-            <span>ALGO-ACTIVE</span>
+            <span>DEMO</span>
           </div>
-          <span className="text-white font-bold text-sm">NIFTY_PINE_MA_CROSS</span>
+          <span className="text-white font-bold text-sm">NIFTY</span>
           <span className="text-xs text-[#787b86]">1m</span>
         </div>
         <div className="flex items-center space-x-2 text-xs">
-          <span className="text-[#787b86]">LIVE:</span>
+          <span className="text-[#787b86]">Sample</span>
           <span className={`font-bold ${priceChange >= 0 ? 'text-[#089981]' : 'text-[#f23645]'}`}>
             ₹{currentPrice.toFixed(2)}
           </span>
@@ -192,15 +191,11 @@ const ChartWidget = () => {
       </div>
 
       {/* Chart Footer Stats */}
-      <div className="bg-[#131722] border-t border-[#2a2e39] px-4 py-2.5 flex items-center justify-between text-xs text-[#787b86]">
-        <div className="flex space-x-4">
-          <div>Win Rate: <span className="text-[#089981] font-semibold">68.4%</span></div>
-          <div>Profit Factor: <span className="text-[#2962ff] font-semibold">2.42</span></div>
-          <div>Drawdown: <span className="text-[#f23645] font-semibold">4.8%</span></div>
-        </div>
+      <div className="bg-[#131722] border-t border-[#2a2e39] px-4 py-2.5 flex flex-wrap gap-2 items-center justify-between text-xs text-[#787b86]">
+        <span>Simulated data only</span>
         <div className="flex items-center space-x-1.5">
           <RefreshCw className="h-3 w-3 animate-spin text-[#2962ff]" />
-          <span>Execution Engine V2.4</span>
+          <span>Chart preview</span>
         </div>
       </div>
     </div>

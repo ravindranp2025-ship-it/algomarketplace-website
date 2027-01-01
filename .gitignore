@@ -27,3 +27,6 @@ Thumbs.db
 *.sqlite3
 config.json
 credentials.json
+
+# Local Cloudflare runtime state
+.wrangler/
