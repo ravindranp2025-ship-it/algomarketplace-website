@@ -24,12 +24,15 @@ try {
 }
 
 // Enhance built copies without touching the original terminal scripts.
+// Standalone demos permit only data: images. Keep the existing CSP intact.
+const icon = readFileSync('dist/favicon.svg').toString('base64');
+const demoIcon = '<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,' + icon + '">';
 for (const [path, demo] of Object.entries(demos)) {
   const file = '/demos/' + demo.file;
   const html = read(file);
   if (!html.includes('DEMO — SIMULATED DATA') || !html.includes('<title>')) throw Error(file);
   const body = html.replace(/<meta\s+name="description"[^>]*>/gi, '')
-    .replace(/<title>.*?<\/title>/, () => head(path))
+    .replace(/<title>.*?<\/title>/, () => demoIcon + head(path))
     .replace(/<div class="brand">(ORDER FLOW .*?Trading Terminal)<\/div>/,
       '<h1 class="brand" style="margin:0">$1</h1>')
     .replace('<div>VBT Garuda<small>TRADING TERMINAL</small></div>',

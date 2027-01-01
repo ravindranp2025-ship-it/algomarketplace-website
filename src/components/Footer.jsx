@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { TrendingUp, Mail, MessageSquare, ShieldCheck, ArrowUpRight } from 'lucide-react';
+import { Mail, MessageSquare, ShieldCheck, ArrowUpRight } from 'lucide-react';
 
 const Footer = () => {
   return (
@@ -9,11 +9,9 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Logo & Pitch */}
           <div className="space-y-4">
-            <Link to="/" className="flex items-center space-x-2 text-white">
-              <TrendingUp className="h-6 w-6 text-[#2962ff]" />
-              <span className="text-xl font-bold tracking-tight">
-                AlgoMarketplace<span className="text-[#2962ff]">.in</span>
-              </span>
+            <Link to="/" aria-label="AlgoMarketplace.in home" className="flex max-w-full items-center">
+              <img src="/Website.svg" alt="AlgoMarketplace.in" width="1050" height="200"
+                className="h-auto w-[min(66vw,210px)] sm:w-[252px] max-w-full" />
             </Link>
             <p className="text-sm leading-relaxed">
               Premium custom algorithmic trading development and integrations. We translate your manual trading models into robust, low-latency automated software execution.

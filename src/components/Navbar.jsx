@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { Menu, X, TrendingUp } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar = () => {
@@ -21,13 +21,9 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo Brand */}
           <div className="flex-shrink-0 flex items-center">
-            <Link to="/" className="flex items-center space-x-2 group">
-              <div className="bg-[#2962ff]/10 p-2 rounded-lg border border-[#2962ff]/30 group-hover:border-[#2962ff]/60 transition-all duration-300">
-                <TrendingUp className="h-6 w-6 text-[#2962ff] group-hover:scale-110 transition-transform duration-300" />
-              </div>
-              <span className="text-xl font-bold tracking-tight text-white font-sans">
-                AlgoMarketplace<span className="text-[#2962ff]">.in</span>
-              </span>
+            <Link to="/" aria-label="AlgoMarketplace.in home" className="flex max-w-full items-center">
+              <img src="/Website.svg" alt="AlgoMarketplace.in" width="1050" height="200"
+                className="h-auto w-[min(66vw,210px)] sm:w-[252px] max-w-full" />
             </Link>
           </div>
 

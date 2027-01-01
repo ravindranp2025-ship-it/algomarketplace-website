@@ -28,7 +28,7 @@ export function metadata(path) {
   const url = origin + path;
   const image = origin + (demo ? '/demos/' + demo.image + '.png' : '/og-image.jpg');
   const organization = { ...provider, '@type': 'Organization', name: brand, url: origin + '/',
-    email: 'dev@algomarketplace.in', telephone: '+919686928568' };
+    logo: origin + '/Website.svg', email: 'dev@algomarketplace.in', telephone: '+919686928568' };
   const page = { '@type': path === '/about' ? 'AboutPage' : path === '/contact' ? 'ContactPage' : 'WebPage',
     '@id': url + '#page', name, description, url, image, publisher: provider };
   const graph = [organization, page];
@@ -57,10 +57,12 @@ export function metadata(path) {
 // All inputs are editorial content. Never use query strings in metadata.
 export function head(path) {
   if (!Object.hasOwn(pages,path) && !Object.hasOwn(demos,path)) return '<title>Page not found | AlgoMarketplace.in</title><meta name="robots" content="noindex">';
-  const { title, description, url, image, schema } = metadata(path);
+  const { title, description, url, schema } = metadata(path);
+  const image = origin + '/og-image.jpg';
   const escape = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
   const tags = { description, robots:'index,follow,max-image-preview:large',
     'og:title':title, 'og:description':description, 'og:type':'website', 'og:site_name':brand, 'og:url':url, 'og:image':image,
+    'og:image:width':'1200', 'og:image:height':'630', 'og:image:alt':brand, 'twitter:image:alt':brand,
     'twitter:card':'summary_large_image', 'twitter:title':title, 'twitter:description':description, 'twitter:image':image };
   return '<title>'+escape(title)+'</title><link rel="canonical" href="'+url+'">' +
     Object.entries(tags).map(([key,value]) => '<meta '+(key.startsWith('og:')?'property':'name')+'="'+key+'" content="'+escape(value)+'">').join('\n') +
