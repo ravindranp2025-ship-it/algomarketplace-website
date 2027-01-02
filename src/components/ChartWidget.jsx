@@ -68,7 +68,7 @@ const ChartWidget = () => {
       {/* Chart Header Bar */}
       <div className="bg-[#131722] border-b border-[#2a2e39] px-4 py-3 flex flex-wrap gap-2 items-center justify-between">
         <div className="flex items-center space-x-3">
-          <div className="flex items-center space-x-1.5 bg-[#2962ff]/10 px-2.5 py-1 rounded text-xs text-[#2962ff] font-semibold border border-[#2962ff]/20">
+          <div className="flex items-center space-x-1.5 bg-[#2962ff]/10 px-2.5 py-1 rounded text-xs text-[#80aaff] font-semibold border border-[#2962ff]/20">
             <Activity className="h-3.5 w-3.5" />
             <span>DEMO</span>
           </div>
@@ -77,11 +77,11 @@ const ChartWidget = () => {
         </div>
         <div className="flex items-center space-x-2 text-xs">
           <span className="text-[#787b86]">Sample</span>
-          <span className={`font-bold ${priceChange >= 0 ? 'text-[#089981]' : 'text-[#f23645]'}`}>
+          <span className={`font-bold ${priceChange >= 0 ? 'text-[#3ed6b4]' : 'text-[#ff8590]'}`}>
             ₹{currentPrice.toFixed(2)}
           </span>
           <span className={`px-1.5 py-0.5 rounded text-[10px] ${
-            priceChange >= 0 ? 'bg-[#089981]/15 text-[#089981]' : 'bg-[#f23645]/15 text-[#f23645]'
+            priceChange >= 0 ? 'bg-[#089981]/15 text-[#3ed6b4]' : 'bg-[#f23645]/15 text-[#ff8590]'
           }`}>
             {priceChange >= 0 ? '+' : ''}{priceChange}%
           </span>

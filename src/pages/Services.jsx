@@ -98,7 +98,7 @@ const Services = () => {
     <div id="services-page-container" className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
       {/* Page Header */}
       <div className="text-center space-y-4 max-w-3xl mx-auto">
-        <p className="text-xs font-mono font-bold tracking-wider text-[#2962ff] uppercase">Services Suite</p>
+        <p className="text-xs font-mono font-bold tracking-wider text-[#80aaff] uppercase">Services Suite</p>
         <h1 className="text-4xl font-extrabold text-white sm:text-5xl">Algo Trading Software Development Services</h1>
         <div className="h-1 w-20 bg-[#2962ff] mx-auto rounded-full"></div>
         <p className="text-[#787b86] text-base leading-relaxed">

@@ -230,7 +230,7 @@ const Pricing = () => {
             </span>
           </h1>
 
-          <p className="text-[#787b86] text-base sm:text-lg leading-relaxed">
+          <p className="text-[#787b86] text-base sm:text-lg leading-relaxed sm:min-h-[3lh]">
             Choose the right development package for your trading automation needs — from focused Tradetron and MT5 Expert Advisors to fully customised software with interactive dashboards.
           </p>
 
@@ -356,7 +356,7 @@ const Pricing = () => {
                     className={`w-full py-3 px-4 rounded-xl text-sm font-bold flex items-center justify-center space-x-2 transition-all duration-300 ${
                       isHighlighted
                         ? 'bg-[#2962ff] hover:bg-[#1e4bd8] text-white shadow-[0_0_18px_rgba(41,98,255,0.35)]'
-                        : 'bg-[#089981] hover:bg-[#067a67] text-white shadow-[0_0_15px_rgba(8,153,129,0.25)]'
+                        : 'bg-[#067a67] hover:bg-[#056956] text-white shadow-[0_0_15px_rgba(8,153,129,0.25)]'
                     }`}
                   >
                     <MessageSquare className="h-4 w-4 shrink-0" />
@@ -386,7 +386,7 @@ const Pricing = () => {
 
       <section id="pricing-comparison-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-10">
-          <p className="text-xs font-mono font-bold tracking-wider text-[#2962ff] uppercase">Side-by-Side Overview</p>
+          <p className="text-xs font-mono font-bold tracking-wider text-[#80aaff] uppercase">Side-by-Side Overview</p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white">Compare Development Packages</h2>
           <div className="h-1 w-16 bg-[#2962ff] mx-auto rounded-full" />
         </div>
@@ -409,7 +409,7 @@ const Pricing = () => {
                   </th>
                   <th className="py-4 px-4 text-center text-sm font-bold text-white bg-[#2962ff]/10 border-x border-[#2962ff]/30">
                     Advanced Custom Algo
-                    <div className="text-xs font-mono font-normal text-[#2962ff] mt-0.5">
+                    <div className="text-xs font-mono font-normal text-[#80aaff] mt-0.5">
                       From ₹15,000
                     </div>
                   </th>
@@ -485,7 +485,7 @@ const Pricing = () => {
               target="_blank"
               rel="noopener noreferrer"
               id="pricing-bottom-consultation-btn"
-              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#089981] hover:bg-[#067a67] text-white font-bold transition-all duration-300 shadow-[0_0_20px_rgba(8,153,129,0.35)] flex items-center justify-center space-x-2"
+              className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#067a67] hover:bg-[#056956] text-white font-bold transition-all duration-300 shadow-[0_0_20px_rgba(8,153,129,0.35)] flex items-center justify-center space-x-2"
             >
               <MessageSquare className="h-4.5 w-4.5" />
               <span>Book FREE Consultation Now</span>

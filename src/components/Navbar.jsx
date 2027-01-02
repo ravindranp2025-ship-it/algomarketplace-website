@@ -37,7 +37,7 @@ const Navbar = () => {
                 className={({ isActive }) =>
                   `text-sm font-medium transition-colors duration-300 relative py-2 ${
                     isActive
-                      ? 'text-[#2962ff]'
+                      ? 'text-[#80aaff]'
                       : 'text-[#d1d4dc] hover:text-white'
                   }`
                 }
@@ -100,7 +100,7 @@ const Navbar = () => {
                   className={({ isActive }) =>
                     `block px-3 py-2.5 rounded-md text-base font-medium transition-colors ${
                       isActive
-                        ? 'bg-[#2962ff]/10 text-[#2962ff] border-l-2 border-[#2962ff]'
+                        ? 'bg-[#2962ff]/10 text-[#80aaff] border-l-2 border-[#2962ff]'
                         : 'text-[#d1d4dc] hover:bg-[#131722] hover:text-white'
                     }`
                   }

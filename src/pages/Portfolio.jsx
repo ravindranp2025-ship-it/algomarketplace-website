@@ -9,7 +9,10 @@ function ProjectCard({ project, index }) {
 
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-[#2a2e39] bg-[#131722]">
-      <img loading={index < 2 ? 'eager' : 'lazy'} decoding="async" src={`/demos/${image}.png`} alt={`${title} — simulated ${category.toLowerCase()} screen`} width="1440" height="900" className="w-full border-b border-[#2a2e39]" />
+      <picture>
+        <source type="image/webp" srcSet={`/demos/${image}-1440.webp`} />
+        <img loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'auto'} decoding="async" src={`/demos/${image}.png`} alt={`${title} — simulated ${category.toLowerCase()} screen`} width="1440" height="900" className="w-full border-b border-[#2a2e39]" />
+      </picture>
       <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
         <div>
           <p className="text-xs font-mono uppercase tracking-widest text-blue-400">{category}</p>

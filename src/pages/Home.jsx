@@ -107,7 +107,7 @@ const Home = () => {
               <Link
                 to="/pricing"
                 id="hero-pricing-cta"
-                className="px-7 py-3.5 rounded-xl bg-[#089981] hover:bg-[#067a67] text-white font-bold transition-all duration-300 shadow-[0_0_16px_rgba(8,153,129,0.25)] text-center flex items-center justify-center"
+                className="px-7 py-3.5 rounded-xl bg-[#067a67] hover:bg-[#056956] text-white font-bold transition-all duration-300 shadow-[0_0_16px_rgba(8,153,129,0.25)] text-center flex items-center justify-center"
               >
                 View Pricing
               </Link>
@@ -147,7 +147,7 @@ const Home = () => {
       {/* 2. Short Service Summary Section */}
       <section id="services-intro-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-4 mb-16">
-          <p className="text-xs font-mono font-bold tracking-wider text-[#2962ff] uppercase">Core Services</p>
+          <p className="text-xs font-mono font-bold tracking-wider text-[#80aaff] uppercase">Core Services</p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white">What We Develop</h2>
           <div className="h-1 w-16 bg-[#2962ff] mx-auto rounded-full"></div>
           <p className="text-[#787b86] max-w-2xl mx-auto text-sm">
@@ -182,8 +182,8 @@ const Home = () => {
                 <p className="text-sm text-[#787b86] leading-relaxed">{item.desc}</p>
               </div>
               <div className="pt-6">
-                <Link to={item.link} className="inline-flex items-center text-xs font-bold text-[#2962ff] group-hover:text-white transition-colors">
-                  <span>Learn more</span>
+                <Link to={item.link} className="inline-flex items-center text-xs font-bold text-[#80aaff] group-hover:text-white transition-colors">
+                  <span>Explore {item.title}</span>
                   <ArrowRight className="h-3 w-3 ml-1 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
@@ -224,7 +224,7 @@ const Home = () => {
       {/* 4. Interactive Accordion FAQ Section */}
       <section id="faq" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-4 mb-16">
-          <p className="text-xs font-mono font-bold tracking-wider text-[#2962ff] uppercase">Support</p>
+          <p className="text-xs font-mono font-bold tracking-wider text-[#80aaff] uppercase">Support</p>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white">Frequently Asked Questions</h2>
           <div className="h-1 w-16 bg-[#2962ff] mx-auto rounded-full"></div>
         </div>

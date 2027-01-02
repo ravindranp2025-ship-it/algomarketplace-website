@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { createServer } from 'vite';
 import { approved, id } from './ga4-config.mjs';
 import { pages, demos, head, origin } from '../src/seo.js';
+import { projects } from '../src/projects.js';
 
 const read = path => readFileSync('dist' + path, 'utf8');
 const save = (path, html) => writeFileSync('dist' + path, html);
@@ -35,7 +36,10 @@ try {
   for (const path of [...Object.keys(pages), '/404']) {
     const content = await render(path);
     if (content.includes('<!--$?-->') || !content.includes('<h1')) throw Error('Incomplete HTML for ' + path);
-    const tags = head(path).replace(/<(title|link|meta|script)\b/g, '<$1 data-seo');
+    const preload = path === '/portfolio'
+      ? `<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="/demos/${projects[0].image}-1440.webp">`
+      : '';
+    const tags = preload + head(path).replace(/<(title|link|meta|script)\b/g, '<$1 data-seo');
     save((path === '/' ? '/index' : path) + '.html', template
       .replace('</head>', () => tags + (path === '/404' ? '' : measurement) + '</head>')
       .replace('<div id="root"></div>', () => '<div id="root">' + content + '</div>'));
@@ -65,6 +69,7 @@ for (const [path, demo] of Object.entries(demos)) {
   const settings = measurement ? ' <button type="button" style="display:none" data-analytics-settings>Analytics settings</button>' : '';
   save(file, body.replace('</body>', () => summary.replace('</div>',settings+'</div>') + '</body>'));
   readFileSync('dist/demos/' + demo.image + '.png');
+  readFileSync('dist/demos/' + demo.image + '-1440.webp');
 }
 const urls = [...Object.keys(pages), ...Object.keys(demos)];
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
