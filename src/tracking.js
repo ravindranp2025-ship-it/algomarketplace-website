@@ -65,6 +65,7 @@ function forget() {
     const name = pair.split('=')[0].trim();
     if (/^_ga(?:_[a-zA-Z0-9]+)?$/.test(name)) {
       document.cookie = name+'=; Max-Age=0; Path=/; Secure; SameSite=Lax';
+      document.cookie = name+'=; Max-Age=0; Path=/; Domain='+location.hostname+'; Secure; SameSite=Lax';
     }
   }
 }
@@ -150,10 +151,14 @@ export function start({id,origin,pages,demos,framePath}) {
       const tag = w.gtag;
       tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',
         ad_user_data:'denied',ad_personalization:'denied'});
-      tag('js',new Date());
-      tag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,
+      const options={send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,
         allow_enhanced_conversions:false,cookie_domain:'none',cookie_expires:lifetime/1000,
-        cookie_update:false,page_location:origin+current,page_title:pages[current],page_referrer:ref,...fields});
+        cookie_update:false,page_location:origin+current,page_title:pages[current],page_referrer:ref,...fields};
+      // Apply before tag initialization as well as at stream level. Otherwise the
+      // initial automatic hit can report the empty frame and set domain cookies.
+      tag('set',options);
+      tag('js',new Date());
+      tag('config',id,options);
       send = (name,data) => tag('event',name,{...data,send_to:id});
       for (const event of queue) send(...event);
       queue=[];

@@ -15,7 +15,7 @@ await c.route('**/*',async r=>{
  const req=r.request(), u=new URL(req.url());
  if (u.hostname==='www.googletagmanager.com'){
   requests.push([req.url(),req.headers().referer]);
-  return r.fulfill({contentType:'text/javascript',body:'window.fixtureLoaded = true;document.cookie="_ga=local;path=/;secure"'});
+  return r.fulfill({contentType:'text/javascript',body:'window.fixtureLoaded = true;document.cookie="_ga=local;path=/;secure";document.cookie="_ga_TEST=local;domain=algomarketplace.in;path=/;secure"'});
  }
  if(u.origin!==origin||req.method()!=='GET')return r.abort();
  if(u.pathname==='/api/enquiries') return r.fulfill({status:503,json:{}});
@@ -70,6 +70,10 @@ assert.equal(new URL(requests[0][0]).searchParams.get('id'),id);
 assert.equal(requests[0][1],undefined);
 assert.deepEqual(await names(),['page_view','ai_referral']);
 const commands=await events();
+assert.equal(commands[1][0],'set');
+assert.equal(commands[1][1].send_page_view,false);
+assert.equal(commands[1][1].cookie_domain,'none');
+assert.equal(commands[2][0],'js');
 const configs=commands.filter(x=>x[0]==='config');
 assert.equal(configs.length,1);
 assert.equal(configs[0][1],id);
