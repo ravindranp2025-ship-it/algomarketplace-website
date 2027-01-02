@@ -20,6 +20,9 @@ const clientPages = {
 function PageEffects() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
+    window.dispatchEvent(new Event('am:page'));
+  }, [pathname]);
+  useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
     else window.scrollTo(0, 0);
     if (document.querySelector('link[data-seo][rel="canonical"]')?.getAttribute('href') === origin + pathname) return;

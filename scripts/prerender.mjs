@@ -1,9 +1,30 @@
 import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { createServer } from 'vite';
+import { approved, id } from './ga4-config.mjs';
 import { pages, demos, head, origin } from '../src/seo.js';
 
 const read = path => readFileSync('dist' + path, 'utf8');
 const save = (path, html) => writeFileSync('dist' + path, html);
+let measurement = '';
+let demoPolicy = "script-src 'unsafe-inline';";
+if (approved) {
+  if (!/^G-[A-Z0-9]{6,20}$/.test(id || '')) throw Error('Missing or invalid GA4 measurement ID');
+  const config = {
+    id,origin,framePath:'/am-metrics',
+    pages:Object.fromEntries(Object.entries(pages).map(([path,[title]])=>[path,title])),
+    demos:Object.fromEntries(Object.entries(demos).map(([path,demo])=>[path,demo.title]))
+  };
+  Object.assign(config.pages,config.demos);
+  const module = readFileSync('src/tracking.js','utf8') + '\nstart(' + JSON.stringify(config) + ');\n';
+  const digest = createHash('sha256').update(module).digest('hex').slice(0,16);
+  const file = '/assets/measurement-'+digest+'.js';
+  // Authorise only these two exact first-party paths. Demos retain default-src 'none'.
+  demoPolicy = "script-src 'unsafe-inline' " + origin + file + "; frame-src " + origin + config.framePath + ";";
+  save(file,module);
+  save(config.framePath+'.html','<!doctype html><html lang="en"><head><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Analytics</title></head><body></body></html>');
+  measurement = '<script type="module" src="'+file+'"></script>';
+}
 const template = read('/index.html');
 const server = await createServer({
   server: { middlewareMode: true, hmr: false, watch: null },
@@ -16,7 +37,7 @@ try {
     if (content.includes('<!--$?-->') || !content.includes('<h1')) throw Error('Incomplete HTML for ' + path);
     const tags = head(path).replace(/<(title|link|meta|script)\b/g, '<$1 data-seo');
     save((path === '/' ? '/index' : path) + '.html', template
-      .replace('</head>', () => tags + '</head>')
+      .replace('</head>', () => tags + (path === '/404' ? '' : measurement) + '</head>')
       .replace('<div id="root"></div>', () => '<div id="root">' + content + '</div>'));
   }
 } finally {
@@ -31,8 +52,9 @@ for (const [path, demo] of Object.entries(demos)) {
   const file = '/demos/' + demo.file;
   const html = read(file);
   if (!html.includes('DEMO — SIMULATED DATA') || !html.includes('<title>')) throw Error(file);
-  const body = html.replace(/<meta\s+name="description"[^>]*>/gi, '')
-    .replace(/<title>.*?<\/title>/, () => demoIcon + head(path))
+  const body = html.replace("script-src 'unsafe-inline';",demoPolicy)
+    .replace(/<meta\s+name="description"[^>]*>/gi, '')
+    .replace(/<title>.*?<\/title>/, () => demoIcon + head(path) + measurement)
     .replace(/<div class="brand">(ORDER FLOW .*?Trading Terminal)<\/div>/,
       '<h1 class="brand" style="margin:0">$1</h1>')
     .replace('<div>VBT Garuda<small>TRADING TERMINAL</small></div>',
@@ -40,7 +62,8 @@ for (const [path, demo] of Object.entries(demos)) {
   const summary = '<div role="region" aria-label="About this demonstration" style="position:static;display:block;width:100%;height:auto;padding:16px;box-sizing:border-box;background:#131722;color:#e2e8f0;font:14px/1.6 system-ui;text-align:center">' +
     '<strong>' + demo.title + '</strong> · ' + demo.description +
     ' <a style="color:#93c5fd;text-decoration:underline" href="/portfolio">Browse all software demos</a></div>';
-  save(file, body.replace('</body>', () => summary + '</body>'));
+  const settings = measurement ? ' <button type="button" style="display:none" data-analytics-settings>Analytics settings</button>' : '';
+  save(file, body.replace('</body>', () => summary.replace('</div>',settings+'</div>') + '</body>'));
   readFileSync('dist/demos/' + demo.image + '.png');
 }
 const urls = [...Object.keys(pages), ...Object.keys(demos)];

@@ -50,6 +50,7 @@ export default function EnquiryForm({selected}) {
   useEffect(() => {
     if (receipt) {
       document.getElementById('enquiry-receipt')?.focus();
+      window.dispatchEvent(new Event('am:confirmed'));
       return;
     }
     if (needsRetry) return;

@@ -68,7 +68,7 @@ export const articles = {
   },
   '/privacy-policy': {
     name: 'Privacy Policy',
-    intro: 'AlgoMarketplace.in collects only the information needed to respond to enquiries, prepare quotations and deliver agreed software projects.',
+    intro: 'AlgoMarketplace.in uses information to respond to enquiries, prepare quotations and deliver agreed software projects. Measuring visits with Google Analytics is optional.',
     sections: [
       ['Enquiries and project delivery', 'When you submit an enquiry, we collect your name, mobile number, service and project brief, plus any email and budget you provide. We use these details to reply, prepare quotations and manage project follow-up. We record your consent time and privacy policy version. Submitting an enquiry does not subscribe you to marketing communications.'],
       ['Information storage and security', 'Cloudflare Turnstile checks for spam. We use Google Apps Script to save enquiries in a private Google Sheet and send our team an email notification containing your contact and project details. Access to customer enquiry information is restricted to authorised personnel.'],
@@ -76,7 +76,9 @@ export const articles = {
       ['Enquiry source', 'To understand how customers find us, we include the landing page path, referring website hostname and available campaign tags with your submission.'],
       ['WhatsApp transfer', 'Continuing on WhatsApp after submission shares your enquiry reference, selected service and project brief with WhatsApp through a link before you press Send. The link may remain in your browser history. You may instead use direct WhatsApp chat or email dev@algomarketplace.in without submitting the enquiry form.'],
       ['Confidential information', 'We protect customer strategies and confidential project information and use them only for the agreed work. A non-disclosure agreement (NDA) is available by mutual agreement. Please keep passwords, API keys, account details and proprietary trading rules out of initial enquiries.'],
-      ['Website services', 'Cloudflare hosts the website and collects performance data. Google Fonts supplies typefaces. These providers may receive technical information such as your IP address. WhatsApp and email providers handle information under their respective privacy policies. Google Analytics 4 is disabled.'],
+      ['Website services', 'Cloudflare hosts the website and collects performance data. Google Fonts supplies typefaces. These providers may receive technical information such as your IP address. WhatsApp and email providers handle information under their respective privacy policies.'],
+      ['Optional analytics', 'Where available, Google Analytics 4 runs only if you choose Allow analytics. Declining does not affect enquiries or demos. We use analytics cookies to measure page and demo views, selected traffic sources and campaigns, consultation and contact clicks, form starts and confirmed enquiries. Google receives technical information such as browser and device details and processes your IP address to estimate approximate location. We do not send enquiry details, names, phone numbers, email addresses, lead references or WhatsApp messages to Analytics. We do not enable advertising features.'],
+      ['Your analytics choice', 'We remember your choice in this browser for up to 180 days. If you opt in, we also use local browser storage to help avoid counting the same enquiry twice. You can change your choice through Analytics settings in the footer or below a demo. Withdrawing consent stops future measurement and removes our analytics cookies in this browser. It does not erase data already collected.'],
       ['Privacy enquiries', 'Contact dev@algomarketplace.in with questions about your information or to request access, correction or deletion.']
     ]
   },

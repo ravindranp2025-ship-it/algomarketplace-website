@@ -84,6 +84,7 @@ const Footer = () => {
           <p>&copy; {new Date().getFullYear()} AlgoMarketplace.in. All rights reserved.</p>
           <div className="flex flex-wrap gap-4 mt-4 md:mt-0">
             <a href="/refund-policy">Refunds</a>
+            <button type="button" style={{display:'none'}} data-analytics-settings>Analytics settings</button>
             <a href="/privacy-policy" className="hover:text-white transition-colors duration-150 flex items-center">
               Privacy Policy <ArrowUpRight className="h-3 w-3 ml-0.5" />
             </a>
