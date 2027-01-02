@@ -1,0 +1,41 @@
+name: IndexNow after Cloudflare
+on:
+  check_run:
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      retry_uncertain:
+        description: "Retry an uncertain POST after reviewing its previous log"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  checks: read
+
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: >-
+      github.repository == 'ravindranp2025-ship-it/algomarketplace-website' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.check_run.app.id == 85455 &&
+        github.event.check_run.name == 'Workers Builds: algomarketplace-website' &&
+        github.event.check_run.conclusion == 'success' &&
+        github.event.check_run.head_sha == github.sha))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Compare production pages and notify IndexNow
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RETRY_UNCERTAIN: ${{ inputs.retry_uncertain }}
+        run: node scripts/indexnow-release.mjs

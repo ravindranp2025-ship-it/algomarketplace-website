@@ -1,5 +1,15 @@
 # AlgoMarketplace.in release checklist and rollback
 
+## Production status on 2 January 2027
+
+- **Incoming email forwarding completed.** The owner verified delivery from a separate Gmail account through Cloudflare Email Routing for dev@algomarketplace.in to the existing private Gmail destination at 09:35 IST. This verification covers incoming mail only. The three Cloudflare MX records, routing SPF and Google verification TXT were visible in public DNS.
+- **Production baseline** remains `ac61e7d1baf2d275e3458985aa100d2bd7e7f2ac`. All 23 sitemap URLs returned HTTP 200 directly with matching canonical URLs and no detected noindex directives. The contact form, email and WhatsApp links were present. The enquiry API returned only its public site key and rejected an empty submission with HTTP 400. All 12 local CRM tests passed. No new end-to-end lead was created.
+- **Search engines.** The owner confirmed Google Search Console verification, submission of the updated 23-URL sitemap, successful live tests for Services and Portfolio, and indexing requests. Bing Webmaster Tools is connected and the submitted sitemap is processing. Actual indexing counts remain to be checked in the respective dashboards.
+- **IndexNow.** See [local verification and production procedure](INDEXNOW.md). The first approved production release will make the public verification key available.
+- Animated AlgoBot development remains deferred.
+
+## Historical release checklist
+
 Local review • 1 January 2027 • Baseline Git revision 2aada90846dc60983a00260f3ee2f567c5402fb4
 
 ## Approval gates
